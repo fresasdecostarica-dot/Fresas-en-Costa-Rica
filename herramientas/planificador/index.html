@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>Planificador de consumo y packs | Fresas de Costa Rica</title>
+  <meta name="description" content="Calcula el consumo de fresa desde gramajes reales, porciones y stock disponible. Estima kilos, packs y remanente para el periodo que elijas.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/herramientas/planificador/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/mark.svg">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <meta property="og:type" content="website"><meta property="og:locale" content="es_CR"><meta property="og:site_name" content="Fresas de Costa Rica · Herramientas">
+  <meta property="og:title" content="Planificador de consumo y packs | Fresas de Costa Rica">
+  <meta property="og:description" content="Pasa de gramajes medidos y porciones a una estimación de consumo neto y packs.">
+  <meta property="og:url" content="https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/herramientas/planificador/">
+  <meta property="og:image" content="https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/assets/img/og-suite.png">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Planificador de consumo y packs"><meta name="twitter:description" content="Calcula la demanda con tus gramajes y porciones."><meta name="twitter:image" content="https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/assets/img/og-suite.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Organization","@id":"https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/#organization","name":"Fresas de Costa Rica","url":"https://fresas-costa-rica.vercel.app/","contactPoint":{"@type":"ContactPoint","telephone":"+50660651612","contactType":"customer service","availableLanguage":["Spanish"]}},
+    {"@type":"WebSite","@id":"https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/#website","url":"https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/","name":"Herramientas de cocina | Fresas de Costa Rica","publisher":{"@id":"https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/#organization"},"inLanguage":"es-CR"},
+    {"@type":"WebApplication","@id":"https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/herramientas/planificador/#app","name":"Planificador de consumo y packs","description":"Herramienta para estimar consumo de ingredientes a partir de gramajes por porción, porciones previstas, inventario ingresado y tamaño de presentación.","url":"https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/herramientas/planificador/","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Navegador moderno con JavaScript habilitado","isAccessibleForFree":true,"inLanguage":"es-CR","publisher":{"@id":"https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/#organization"}},
+    {"@type":"WebPage","@id":"https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/herramientas/planificador/#page","url":"https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/herramientas/planificador/","name":"Planificador de consumo y packs","isPartOf":{"@id":"https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/#website"},"mainEntity":{"@id":"https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/herramientas/planificador/#app"},"inLanguage":"es-CR"},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/"},{"@type":"ListItem","position":2,"name":"Planificador de demanda","item":"https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/herramientas/planificador/"}]},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"¿Cómo se calcula el consumo del periodo?","acceptedAnswer":{"@type":"Answer","text":"Para cada preparación, la herramienta multiplica los gramos por porción por las porciones previstas y suma las líneas. El stock y el colchón opcional se aplican después según los datos ingresados."}},
+      {"@type":"Question","name":"¿La calculadora supone un rendimiento o porcentaje de merma?","acceptedAnswer":{"@type":"Answer","text":"No. Empieza en cero y no añade rendimientos ni merma automática. Si deseas incluir un colchón, lo defines en el campo correspondiente."}},
+      {"@type":"Question","name":"¿Qué tamaño de pack usa?","acceptedAnswer":{"@type":"Answer","text":"El valor inicial es 5 kg y se puede editar. El cálculo redondea hacia arriba al número entero de packs según la necesidad neta y el tamaño que ingreses."}}
+    ]}
+  ]}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="../../" aria-label="Fresas de Costa Rica, inicio de herramientas"><span class="brand-copy"><img class="brand-logo" src="../../assets/img/logo-fresas-de-costa-rica.svg" alt="Fresas de Costa Rica" width="160" height="40"><span class="brand-sub">HERRAMIENTAS DE COCINA</span></span></a>
+    <nav class="primary-nav" id="primary-navigation" data-primary-nav aria-label="Navegación principal"><a href="../../#herramientas" aria-current="page">Herramientas</a><a href="../">13 herramientas</a><a href="../../#metodo">Cómo funcionan</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="header-actions"><a class="button button-small" href="../solicitud/">Preparar compra <span class="arrow" aria-hidden="true">↗</span></a><button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-navigation" aria-label="Abrir menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+  </div></header>
+  <main id="contenido">
+    <nav class="crumbs wrap" aria-label="Ruta de navegación"><ol><li><a href="../../">Inicio</a></li><li aria-current="page">Planificador de demanda</li></ol></nav>
+    <section class="tool-hero"><div class="wrap"><div class="tool-hero-card">
+      <div><span class="eyebrow">Herramienta 01 · Planificación</span><h1>De tus porciones a la demanda del periodo.</h1><p>Combina gramajes reales, volumen previsto e inventario ingresado para estimar consumo neto y equivalentes de compra. Funciona para una receta, una carta o una preparación en casa.</p></div>
+      <div class="hero-side-note"><span>La regla</span><strong>Tu gramaje × tus porciones. Sin rendimiento supuesto.</strong></div>
+    </div></div></section>
+
+    <div class="wrap tool-layout">
+      <section class="panel panel-pad" aria-labelledby="form-heading">
+        <div class="panel-heading"><div><span class="panel-kicker">Datos del cálculo</span><h2 id="form-heading">Describe lo que vas a preparar</h2><p>Los campos comienzan vacíos para usar las medidas de tu operación.</p></div><div class="segmented" role="group" aria-label="Tipo de planificación"><button type="button" data-mode="business" aria-pressed="true">Negocio</button><button type="button" data-mode="home" aria-pressed="false">Hogar</button></div></div>
+        <div class="panel-body">
+          <form id="demand-form" novalidate>
+            <div class="field-grid field-grid-3">
+              <div class="field"><label for="demand-period">Periodo de planificación</label><select class="select" id="demand-period"><option value="week">Semana</option><option value="month">Mes (30 días)</option></select><span class="hint">Las porciones se interpretan dentro del periodo elegido.</span></div>
+              <div class="field"><label for="pack-size">Presentación (kg por pack)</label><div class="input-prefix"><span>kg</span><input class="input" id="pack-size" type="number" min="0.01" step="0.01" value="5" inputmode="decimal"></div><span class="hint">Referencia inicial 5 kg; editable.</span></div>
+              <div class="field"><label for="stock-kg">Stock disponible (kg)</label><div class="input-prefix"><span>kg</span><input class="input" id="stock-kg" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div><span class="hint">Solo se resta lo que ingreses aquí.</span></div>
+            </div>
+            <div class="field-grid" style="margin-top:14px">
+              <div class="field"><label for="buffer-percent">Colchón opcional que tú defines</label><div class="input-prefix"><span>%</span><input class="input" id="buffer-percent" type="number" min="0" max="300" step="1" value="0" inputmode="decimal"></div><span class="hint">Sin recomendación predeterminada: inicia en 0%.</span></div>
+              <div class="field"><label for="ingredient-name">Insumo que estás calculando</label><input class="input" id="ingredient-name" type="text" maxlength="80" value="Fresa congelada" autocomplete="off"><span class="hint">Puedes cambiarlo para reutilizar la herramienta.</span></div>
+            </div>
+            <div class="field-separator"></div>
+            <div class="subsection-title"><div><h3>Recetas o líneas de menú</h3><p>Ingresa la cantidad que mediste por porción y el número previsto de porciones.</p></div><button class="button button-secondary button-small" type="button" id="add-demand-row">+ Añadir receta</button></div>
+            <div class="line-items" id="demand-rows" aria-live="polite"></div>
+            <div class="form-actions"><button class="button button-quiet button-small" type="button" id="reset-demand">Reiniciar cálculo</button><span class="hint">No se incluyen mermas ni rendimientos a menos que los incorpores en tus propios datos.</span></div>
+          </form>
+        </div>
+      </section>
+
+      <aside class="panel results-panel" aria-labelledby="result-heading">
+        <div class="panel-heading"><div><span class="panel-kicker">Resultado del periodo</span><h2 id="result-heading">Tu estimación</h2><p id="period-label">Periodo: semana</p></div></div>
+        <div class="results-body">
+          <div class="result-main"><div class="result-label">Consumo bruto calculado</div><div class="result-number"><span id="result-gross-kg">0</span> <small>kg</small></div><div class="result-sub"><span id="result-gross-g">0</span> g desde tus líneas</div></div>
+          <div class="result-grid">
+            <div class="result-tile"><div class="result-label">Necesidad neta</div><strong><span id="result-net-kg">0</span> kg</strong><small>Después del stock ingresado</small></div>
+            <div class="result-tile"><div class="result-label">Packs a redondear</div><strong><span id="result-packs">0</span></strong><small id="result-pack-size">De 5 kg</small></div>
+            <div class="result-tile"><div class="result-label">Colchón aplicado</div><strong><span id="result-buffer">0</span>%</strong><small>Según tu selección</small></div>
+            <div class="result-tile"><div class="result-label">Capacidad sobrante</div><strong><span id="result-leftover">0</span> kg</strong><small>Tras redondear packs</small></div>
+          </div>
+          <p class="results-foot" id="demand-summary" aria-live="polite">Agrega una receta y tus cantidades para generar el resumen.</p>
+          <div class="form-actions"><button class="button button-light button-small" type="button" id="download-demand">Descargar CSV</button><button class="button button-secondary button-small" type="button" data-action="print">Imprimir</button></div>
+          <div class="form-actions"><button class="button button-quiet button-small" type="button" id="send-to-request">Usar en lista / solicitud <span aria-hidden="true">↗</span></button></div>
+          <div class="status-message" id="demand-status" aria-live="polite"></div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="tool-content wrap">
+      <div class="tool-content-grid">
+        <article><span class="eyebrow">Método visible</span><h2>¿Cómo pasa una receta a kilogramos?</h2><p>Para cada línea, el cálculo multiplica los gramos por porción por la cantidad de porciones dentro de tu periodo. Después suma las líneas, convierte gramos a kilogramos y resta el stock que declaraste. Si incluyes un colchón, se aplica únicamente el porcentaje que tú escribas.</p><div class="formula-box"><code>gramos por porción × porciones = gramos del periodo</code><br><code>necesidad neta = consumo con tu colchón − stock ingresado</code><br><code>packs = redondeo hacia arriba (necesidad neta ÷ kg por pack)</code></div></article>
+        <article><span class="eyebrow">Uso responsable</span><h2>El dato más útil es el que mediste.</h2><p>Usa la porción real de la receta, no una porción promedio inventada. Si el tamaño cambia entre turnos o productos, crea una línea separada. La calculadora no descuenta ingredientes alternativos, no estima disponibilidad y no define cuándo debe llegar un pedido.</p><ul><li>Elige semana o mes y mantén el mismo periodo para todas las líneas.</li><li>Ingresa el stock en la misma unidad que muestra el campo: kilogramos.</li><li>Guarda el CSV o imprime el resultado si quieres conservar una copia.</li></ul></article>
+      </div>
+      <div class="related-tools"><a class="related-link" href="../costeo/"><span><small>Herramienta 02</small>Costear una receta</span><b aria-hidden="true">↗</b></a><a class="related-link" href="../solicitud/"><span><small>Herramienta 03</small>Preparar una compra</span><b aria-hidden="true">↗</b></a><a class="related-link" href="../../"><span><small>Suite completa</small>Volver al inicio</span><b aria-hidden="true">↗</b></a></div>
+    </section>
+    <section class="section section-tight" aria-labelledby="planner-faq-title"><div class="wrap faq-grid"><div class="faq-intro"><span class="eyebrow">Preguntas frecuentes</span><h2 id="planner-faq-title">Decide con el cálculo a la vista.</h2><p>La estimación depende de tus gramajes, porciones y stock declarado.</p></div><div class="faq-list">
+      <details class="faq-item"><summary>¿Cómo se calcula el consumo del periodo?</summary><div class="faq-answer"><p>Para cada preparación, la herramienta multiplica los gramos por porción por las porciones previstas y suma las líneas. El stock y el colchón opcional se aplican después según los datos ingresados.</p></div></details>
+      <details class="faq-item"><summary>¿La calculadora supone un rendimiento o porcentaje de merma?</summary><div class="faq-answer"><p>No. Empieza en cero y no añade rendimientos ni merma automática. Si deseas incluir un colchón, lo defines en el campo correspondiente.</p></div></details>
+      <details class="faq-item"><summary>¿Qué tamaño de pack usa?</summary><div class="faq-answer"><p>El valor inicial es 5 kg y se puede editar. El cálculo redondea hacia arriba al número entero de packs según la necesidad neta y el tamaño que ingreses.</p></div></details>
+    </div></div></section>
+    <section class="wrap tool-footer-cta"><div class="callout"><div><h3>¿Ya tienes una cantidad para consultar?</h3><p>Transfiere los packs calculados a una lista de compra o prepara una solicitud B2B.</p></div><a class="button" href="../solicitud/">Preparar resumen <span class="arrow" aria-hidden="true">↗</span></a></div></section>
+    <section class="provider-cta" aria-label="Proveedor de fresa y contacto"><div class="wrap"><div class="provider-card"><div class="provider-copy"><span class="eyebrow">Consulta comercial</span><h2>¿Buscas abastecerte de fresa? Consulta a Fresas de Costa Rica.</h2><p>Revisa el catálogo o confirma presentación, precio, disponibilidad y condiciones vigentes por contacto directo.</p></div><div class="provider-links"><a class="button" href="https://fresas-costa-rica.vercel.app/productos.html?utm_source=github_pages&amp;utm_medium=tools&amp;utm_campaign=planner">Catálogo <span class="arrow" aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://wa.me/50660651612?text=Hola%2C%20quiero%20consultar%20por%20fresa.%20%C2%BFCu%C3%A1les%20son%20las%20presentaciones%2C%20precios%20y%20condiciones%20vigentes%3F" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="provider-text-link" href="https://fresas-costa-rica.vercel.app/contacto.html?utm_source=github_pages&amp;utm_medium=tools&amp;utm_campaign=planner">Página de contacto</a><a class="provider-text-link" href="mailto:fresasdecostarica@gmail.com">Correo: fresasdecostarica@gmail.com</a><a class="provider-text-link" href="tel:+50660651612">Llamar: +506 6065-1612</a></div></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><div class="footer-top"><div class="footer-brand"><a class="brand" href="../../"><span class="brand-copy"><img class="brand-logo" src="../../assets/img/logo-fresas-de-costa-rica.svg" alt="Fresas de Costa Rica" width="160" height="40"><span class="brand-sub">HERRAMIENTAS DE COCINA</span></span></a><p>Herramientas de cálculo para decisiones de cocina basadas en tus propios datos.</p></div><nav class="footer-links" aria-label="Enlaces del pie"><a href="../../">Inicio</a><a href="../">13 herramientas</a><a href="../costeo/">Costeo</a><a href="../solicitud/">Lista y solicitud</a><a href="https://fresas-costa-rica.vercel.app/productos.html?utm_source=github_pages&amp;utm_medium=tools&amp;utm_campaign=planner">Catálogo vigente</a></nav></div><div class="footer-bottom"><span>© <span data-current-year>2026</span> Fresas de Costa Rica</span><span>Sin registro · Cálculos locales</span></div></div></footer>
+  <script src="../../assets/js/math.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/planner.js" defer></script>
+</body>
+</html>

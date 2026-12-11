@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/sitemap.xml
