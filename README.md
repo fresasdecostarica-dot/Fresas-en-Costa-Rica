@@ -1,31 +1,23 @@
-# GitHub Pages — guía técnica
+# Guía técnica para negocios gastronómicos — Fresas de Costa Rica
 
-Sitio satélite editorial de Fresas de Costa Rica. Este paquete incluye una portada y cuatro guías originales para negocios gastronómicos. No contiene afirmaciones de vida útil, ingredientes, origen, temperatura o conservación.
+Sitio editorial satélite con una portada y cuatro guías originales para negocios gastronómicos. El contenido es informativo; catálogo y condiciones comerciales vigentes se consultan en el sitio principal de Vercel.
 
-## Estado de publicación
+## GitHub Pages
 
-El contenido está configurado localmente, pero todavía no se ha publicado ni verificado en GitHub Pages.
+- Repositorio: `https://github.com/fresasdecostarica-dot/Fresas-en-Costa-Rica`
+- Sitio: `https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/`
+- Publicación: rama `main`, carpeta `/(root)`.
+- Sitemap: `https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/sitemap.xml`
 
-- Repositorio previsto: `https://github.com/fresasdecostarica-dot/Fresas-en-Costa-Rica`
-- URL configurada: `https://fresasdecostarica-dot.github.io`
-- Base URL: `/Fresas-en-Costa-Rica`
-- URL esperada del sitio: `https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica/`
+Las cuatro guías están en la raíz del repositorio. No se requiere una carpeta `guias/`: la portada enlaza a las rutas que genera Jekyll para esos archivos. Mantén `index.md`, `_config.yml`, `sitemap.xml` y las cuatro guías en el nivel raíz.
 
-## Publicación desde GitHub.com
+## Archivos
 
-1. Crea el repositorio público indicado arriba, si aún no existe.
-2. Sube **el contenido de esta carpeta** a la raíz del repositorio y confirma los archivos en la rama `main`.
-3. En **Settings → Pages**, selecciona **Deploy from a branch**, rama `main`, carpeta `/(root)`, y guarda.
-4. Cuando GitHub indique que el sitio está listo, verifica la URL esperada y las páginas antes de compartirla.
+- `index.md` — portada y navegación corregida.
+- `aplicaciones-en-menu.md` — ideas editoriales de aplicación.
+- `planificar-abastecimiento.md` — planificación a partir del consumo propio.
+- `costeo-porciones.md` — plantilla de costeo con datos del negocio.
+- `preguntas-para-cotizar.md` — lista para preparar una consulta comercial.
+- `sitemap.xml` — índice de las cinco páginas del sitio.
 
-El ZIP de carga contiene los archivos del sitio sin credenciales ni historial Git. No agregues tokens al repositorio.
-
-## Contenido
-
-- Portada: `index.md`
-- Aplicaciones de menú: `guias/aplicaciones-en-menu.md`
-- Planificación de abastecimiento: `guias/planificar-abastecimiento.md`
-- Costeo por porciones: `guias/costeo-porciones.md`
-- Preguntas para cotizar: `guias/preguntas-para-cotizar.md`
-
-El catálogo y las condiciones comerciales vigentes se consultan en el sitio principal de Vercel. Los artículos son informativos; disponibilidad y condiciones se confirman directamente.
+No subas archivos de credenciales ni tokens al repositorio.

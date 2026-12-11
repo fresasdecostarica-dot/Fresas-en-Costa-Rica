@@ -10,10 +10,10 @@ Un recurso de planificación para heladerías, sodas, cafeterías, restaurantes 
 
 ## Guías
 
-- [Aplicaciones de fresa en el menú](guias/aplicaciones-en-menu/)
-- [Planificar abastecimiento por consumo](guias/planificar-abastecimiento/)
-- [Calcular costo por porción](guias/costeo-porciones/)
-- [Preguntas para cotizar](guias/preguntas-para-cotizar/)
+- [Aplicaciones de fresa en el menú](aplicaciones-en-menu/)
+- [Planificar abastecimiento por consumo](planificar-abastecimiento/)
+- [Calcular costo por porción](costeo-porciones/)
+- [Preguntas para cotizar](preguntas-para-cotizar/)
 
 ## Consultar productos
 
