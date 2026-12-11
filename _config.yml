@@ -1,0 +1,9 @@
+title: "Guía técnica para negocios | Fresas de Costa Rica"
+description: "Guías prácticas para planificar aplicaciones, porciones y consultas B2B de fresa en negocios gastronómicos."
+url: "https://fresasdecostarica-dot.github.io"
+baseurl: "/Fresas-en-Costa-Rica"
+theme: minima
+plugins:
+  - jekyll-seo-tag
+markdown: kramdown
+permalink: pretty
