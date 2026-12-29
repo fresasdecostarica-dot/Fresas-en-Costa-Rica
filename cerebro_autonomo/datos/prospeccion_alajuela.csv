@@ -186,7 +186,7 @@ CR-0211,Cabinas y Balneario Santa Rosa,Hotel,,,alta,no,,,,,,,node/2361936183,5,s
 CR-0212,Bar Olafos,Bar,,,media,no,,,,,,,node/2361967311,3,sin_contacto
 CR-0213,Bar y Rest Herradura,Bar,,,media,no,,,,,,,node/2361975271,3,sin_contacto
 CR-0214,Carnes San Antonio,Carnicería,San Rafael,,baja,no,,,,,,,node/2362302449,2,sin_contacto
-CR-0215,Casa Luna,Hotel,,+507-24797368,alta,no,,,,+507-24797368,,https://www.casalunahotel.com/,node/2379099557,5,con_telefono
+CR-0215,Casa Luna,Hotel,,+507-24797368,alta,no,,,,+507-24797368,,https://www.casalunahotel.com/,node/2379099557,5,telefono_dudoso
 CR-0216,Charli's,Bar,,,media,no,,,,,,,node/2394275046,3,sin_contacto
 CR-0217,Comercial La Guaria,Pulpería,,,media,no,,,,,,,node/2432320171,3,sin_contacto
 CR-0218,Panadería San Antonio,Panadería,,,media,no,,,,,,,node/2432320172,4,sin_contacto
@@ -1095,7 +1095,7 @@ CR-1120,Alojamiento Belis,Hospedaje,Desamparados,+506 8886 2865,media,no,,,,+506
 CR-1121,Heladería Softy,Heladería,,,alta,no,,,,,,,node/14425496333,5,sin_contacto
 CR-1122,Mario y Janette,Hospedaje,,,media,no,,,,,,,node/14428705901,3,sin_contacto
 CR-1123,Capi Yara,Cafetería,,,media,no,,,,,,,node/14437866101,4,sin_contacto
-CR-1124,Divan jungle lodge,Hotel,,+32499949705,alta,no,,,,+32499949705,,https://www.divanjunglelodge.com,node/14441519070,5,con_telefono
+CR-1124,Divan jungle lodge,Hotel,,+32499949705,alta,no,,,,+32499949705,,https://www.divanjunglelodge.com,node/14441519070,5,telefono_dudoso
 CR-1125,Mega Súper,Supermercado,,,media,no,,,,,,,node/14447508479,4,sin_contacto
 CR-1126,Sweet Pea Fortuna Flats,Hospedaje,,,baja,no,,,,,,,node/14456108401,2,sin_contacto
 CR-1127,Soda Stereo Restaurante,Restaurante,,+506 8543 2369,media,no,,,,+506 8543 2369,reservas@sodastereorestaurante.com,https://www.sodastereorestaurante.com,node/14456134801,4,con_telefono

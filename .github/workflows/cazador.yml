@@ -16,7 +16,7 @@ permissions:
 jobs:
   cazar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -24,8 +24,15 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Descargar negocios de Alajuela y actualizar la lista
+      - name: Instalar DuckDB (lector de datos abiertos)
+        run: pip install --quiet duckdb
+
+      - name: Descargar negocios de Alajuela (OpenStreetMap) y actualizar la lista
         run: python3 cerebro_autonomo/cazador.py --osm
+
+      - name: Sumar lugares de Overture Maps (abierto, con telefonos y correos)
+        run: python3 cerebro_autonomo/cazador.py --overture
+        continue-on-error: true
 
       - name: Resumen
         run: python3 cerebro_autonomo/cazador.py --resumen

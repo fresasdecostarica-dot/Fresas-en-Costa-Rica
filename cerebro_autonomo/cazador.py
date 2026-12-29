@@ -39,6 +39,10 @@ COLA = os.path.join(DATOS, "cola_envio.csv")
 ALAJUELA = os.path.join(DATOS, "prospeccion_alajuela.csv")
 ESTADO = os.path.join(DATOS, "cazador_estado.json")
 
+OVERTURE_RELEASE = "2026-12-16.0"   # última publicada; se puede sobrescribir
+OVERTURE_BASE = ("s3://overturemaps-us-west-2/release/{rel}/"
+                 "theme=places/type=place/*.parquet")
+
 MIRRORS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
@@ -217,7 +221,8 @@ def normalizar(datos):
             "lat": lat, "lon": lon,
             "prioridad": prio,
             "calificacion": "alta" if prio >= 5 else ("media" if prio >= 3 else "baja"),
-            "estado_ficha": "con_telefono" if tel else ("con_email" if mail else "sin_contacto"),
+            "estado_ficha": ("telefono_dudoso" if (tel and tel.startswith("+") and not tel.startswith("+506"))
+                             else ("con_telefono" if tel else ("con_email" if mail else "sin_contacto"))),
         })
     return fichas, descartes
 
@@ -314,6 +319,117 @@ def ingerir(fichas, descartes):
     return estado
 
 
+SEGMENTOS_OVERTURE = {
+    "ice_cream": ("Heladería", 5),
+    "frozen": ("Congelados", 5),
+    "juice": ("Batidos", 5),
+    "hotel": ("Hotel", 5),
+    "resort": ("Hotel", 5),
+    "motel": ("Hospedaje", 3),
+    "bed_and_breakfast": ("Hospedaje", 3),
+    "hostel": ("Hospedaje", 3),
+    "guest_house": ("Hospedaje", 3),
+    "cafe": ("Cafetería", 4),
+    "coffee": ("Cafetería", 4),
+    "strawberry": ("Heladería", 5),
+    "bakery": ("Panadería", 4),
+    "restaurant": ("Restaurante", 4),
+    "fast_food": ("Comida rápida", 3),
+    "food_court": ("Food court", 3),
+    "bar": ("Bar", 3),
+    "pub": ("Bar", 3),
+    "brewery": ("Bar", 3),
+    "supermarket": ("Supermercado", 4),
+    "grocery": ("Pulpería", 3),
+    "convenience": ("Pulpería", 3),
+    "greengrocer": ("Verdulería", 4),
+    "butcher": ("Carnicería", 2),
+    "deli": ("Deli", 3),
+    "beverage": ("Bebidas", 4),
+    "farm": ("Finca", 3),
+}
+
+
+def segmento_overture(categoria):
+    cat = (categoria or "").lower()
+    for clave, valor in SEGMENTOS_OVERTURE.items():
+        if clave in cat:
+            return valor
+    return "", 0
+
+
+def ingerir_overture(release=None, solo_con_contacto=True):
+    """Trae lugares de Overture Maps (licencia abierta, sin cuenta ni pago).
+
+    Overture publica la base en S3 abierto. Se consulta con DuckDB, que lee
+    remoto y solo baja los bloques del área pedida.
+    """
+    try:
+        import duckdb
+    except ImportError:
+        log("falta duckdb: pip install duckdb")
+        return 1
+
+    rel = release or OVERTURE_RELEASE
+    ruta = OVERTURE_BASE.format(rel=rel)
+    # Caja que cubre la provincia de Alajuela (Poás, Grecia, San Ramón, San Carlos, Upala…)
+    sql = f"""
+        INSTALL httpfs; LOAD httpfs;
+        SELECT names.primary            AS nombre,
+               categories.primary       AS categoria,
+               phones[1]                AS tel,
+               emails[1]                AS mail,
+               websites[1]              AS web,
+               bbox.xmin                AS lon,
+               bbox.ymin                AS lat,
+               addresses[1].locality    AS localidad,
+               addresses[1].region      AS region
+        FROM read_parquet('{ruta}')
+        WHERE bbox.xmin BETWEEN -85.95 AND -84.05
+          AND bbox.ymin BETWEEN   9.85 AND  11.25
+          AND names.primary IS NOT NULL
+          {'' if not solo_con_contacto else 'AND (phones IS NOT NULL OR emails IS NOT NULL)'}
+    """
+    log(f"consultando Overture {rel} (esto tarda un par de minutos)…")
+    try:
+        con = duckdb.connect()
+        filas = con.execute(sql).fetchall()
+        con.close()
+    except Exception as e:                              # noqa: BLE001
+        log(f"Overture falló: {type(e).__name__}: {e}")
+        return 1
+
+    log(f"Overture devolvió {len(filas)} lugares con contacto en el área")
+    fichas, sin_segmento = [], 0
+    for nombre, cat, tel, mail, web, lon, lat, loc, region in filas:
+        if region and "alajuela" not in norm(region) and "alajuela" not in norm(loc or ""):
+            continue                                    # fuera de la provincia
+        segmento, prio = segmento_overture(cat)
+        if not segmento:
+            sin_segmento += 1
+            continue
+        tel = (tel or "").strip()
+        mail = (mail or "").strip()
+        fichas.append({
+            "empresa": nombre.strip(),
+            "segmento": segmento,
+            "zona": (loc or region or "").strip(),
+            "contacto": tel or mail,
+            "telefono": tel,
+            "email": mail,
+            "web": (web or "").strip(),
+            "osm": "overture",
+            "lat": lat, "lon": lon,
+            "prioridad": prio,
+            "calificacion": "alta" if prio >= 5 else ("media" if prio >= 3 else "baja"),
+            "estado_ficha": ("telefono_dudoso" if (tel and tel.startswith("+") and not tel.startswith("+506"))
+                             else ("con_telefono" if tel else ("con_email" if mail else "sin_contacto"))),
+        })
+    log(f"útiles {len(fichas)} · descartadas por categoría {sin_segmento}")
+    ingerir(fichas, {"fuente": "overture", "sin_segmento": sin_segmento})
+    return 0
+
+
 def resumen():
     fichas = leer_csv(ALAJUELA)
     if not fichas:
@@ -324,8 +440,15 @@ def resumen():
     con_tel = sum(1 for f in fichas if (f.get("telefono") or "").strip())
     print(f"Con teléfono    : {con_tel}")
     print(f"Sin contacto    : {sum(1 for f in fichas if f.get('estado_ficha')=='sin_contacto')}")
+    con_mail = sum(1 for f in fichas if (f.get("email") or "").strip())
+    contactables = con_tel + sum(1 for f in fichas
+                                 if not (f.get("telefono") or "").strip()
+                                 and (f.get("email") or "").strip())
     meta = 1000
-    print(f"Meta            : {meta} · faltan {max(0, meta-len(fichas))}")
+    print("")
+    print(f"Contactables    : {contactables} (teléfono {con_tel} · correo {con_mail})")
+    print(f"Meta contactables: {meta} · faltan {max(0, meta - contactables)}")
+    print(f"Fichas totales  : {len(fichas)} (identificadas, con o sin contacto)")
     print("\nPor segmento:")
     for seg, n in Counter(f["segmento"] for f in fichas).most_common():
         print(f"  {seg:16} {n}")
@@ -365,7 +488,9 @@ def generar_whatsapp(cantidad, solo_con_telefono=True):
         return []
     candidatas = [f for f in fichas if f.get("contactado") == "no"]
     if solo_con_telefono:
-        candidatas = [f for f in candidatas if (f.get("telefono") or "").strip()]
+        candidatas = [f for f in candidatas
+                      if (f.get("telefono") or "").strip()
+                      and f.get("estado_ficha") != "telefono_dudoso"]
     candidatas.sort(key=lambda f: (-int(f.get("prioridad") or 0), f.get("zona") or ""))
     elegidas = candidatas[:cantidad]
     os.makedirs(SALIDA, exist_ok=True)
@@ -386,6 +511,9 @@ def main():
     p = argparse.ArgumentParser(description="Cazador de clientes B2B en Alajuela")
     p.add_argument("--osm", action="store_true", help="descargar de Overpass e ingerir")
     p.add_argument("--desde-json", metavar="RUTA", help="ingerir un JSON ya descargado")
+    p.add_argument("--overture", action="store_true",
+                   help="traer lugares de Overture Maps (abierto, sin cuenta)")
+    p.add_argument("--release", metavar="AAAA-MM-DD.N", help="versión de Overture a usar")
     p.add_argument("--resumen", action="store_true", help="estadísticas de lo acumulado")
     p.add_argument("--whatsapp", type=int, metavar="N", help="generar N mensajes de WhatsApp")
     a = p.parse_args()
@@ -405,7 +533,9 @@ def main():
             datos = json.load(fh)
         fichas, descartes = normalizar(datos)
         ingerir(fichas, descartes)
-    if a.resumen or not any([a.osm, a.desde_json, a.whatsapp]):
+    if a.overture:
+        ingerir_overture(a.release)
+    if a.resumen or not any([a.osm, a.desde_json, a.whatsapp, a.overture]):
         resumen()
     if a.whatsapp:
         generar_whatsapp(a.whatsapp)
