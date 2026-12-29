@@ -340,11 +340,22 @@ DIAG = os.path.join(DATOS, "overture_ultimo.json")
 
 
 def diag(**datos):
-    """Deja constancia del intento en un archivo, para leerlo sin depender de los logs."""
-    datos["cuando"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    """Deja constancia del intento en un archivo, para leerlo sin depender de los logs.
+
+    Se acumula: cada llamada suma datos al archivo en vez de borrarlo.
+    """
+    acumulado = {}
+    if os.path.exists(DIAG):
+        try:
+            with open(DIAG, encoding="utf-8") as fh:
+                acumulado = json.load(fh)
+        except (json.JSONDecodeError, OSError):
+            acumulado = {}
+    acumulado.update(datos)
+    acumulado["cuando"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     os.makedirs(DATOS, exist_ok=True)
     with open(DIAG, "w", encoding="utf-8") as fh:
-        json.dump(datos, fh, ensure_ascii=False, indent=2)
+        json.dump(acumulado, fh, ensure_ascii=False, indent=2)
 
 
 SEGMENTOS_OVERTURE = {
@@ -389,6 +400,37 @@ def segmento_overture(categoria):
 LIMITE = os.path.join(CACHE, "alajuela_limite.json")
 
 
+def coser(segmentos, tolerancia=5):
+    """Une los tramos del límite en anillos cerrados comparando sus extremos."""
+    def clave(pt):
+        return (round(pt[0], tolerancia), round(pt[1], tolerancia))
+
+    pendientes = [seg[:] for seg in segmentos if len(seg) >= 2]
+    anillos = []
+    while pendientes:
+        actual = pendientes.pop(0)
+        avance = True
+        while avance and pendientes:
+            avance = False
+            for i, seg in enumerate(pendientes):
+                if clave(seg[0]) == clave(actual[-1]):
+                    actual += seg[1:]
+                elif clave(seg[-1]) == clave(actual[-1]):
+                    actual += seg[::-1][1:]
+                elif clave(seg[-1]) == clave(actual[0]):
+                    actual = seg[:-1] + actual
+                elif clave(seg[0]) == clave(actual[0]):
+                    actual = seg[::-1][:-1] + actual
+                else:
+                    continue
+                pendientes.pop(i)
+                avance = True
+                break
+        if len(actual) >= 4:
+            anillos.append(actual)
+    return anillos
+
+
 def descargar_limite():
     """Anillos del límite provincial de Alajuela, según OSM. Se cachea."""
     if os.path.exists(LIMITE):
@@ -397,19 +439,26 @@ def descargar_limite():
     datos = descargar('[out:json][timeout:120];rel["ISO3166-2"="CR-A"];out geom;', intentos=2)
     if not datos:
         return None
-    anillos = []
+    segmentos = []
     for el in datos.get("elements", []):
         for m in el.get("members", []):
             geo = m.get("geometry") or []
-            if len(geo) >= 4:
-                anillos.append([[p["lon"], p["lat"]] for p in geo])
+            if len(geo) >= 2:
+                segmentos.append([[p["lon"], p["lat"]] for p in geo])
+    anillos = coser(segmentos)
     if not anillos:
         return None
     os.makedirs(CACHE, exist_ok=True)
     with open(LIMITE, "w", encoding="utf-8") as fh:
         json.dump(anillos, fh)
-    log(f"límite de Alajuela: {len(anillos)} anillos, "
-        f"{sum(len(a) for a in anillos)} puntos")
+    prueba = dentro_de_anillo(-84.2142, 10.0162, anillos[0]) or any(
+        dentro_de_anillo(-84.2142, 10.0162, a) for a in anillos)
+    diag(limite_anillos=len(anillos),
+         limite_puntos=sum(len(a) for a in anillos),
+         limite_segmentos=len(segmentos),
+         alajuela_centro_dentro=prueba)
+    log(f"límite de Alajuela: {len(anillos)} anillos cosidos de {len(segmentos)} "
+        f"segmentos, {sum(len(a) for a in anillos)} puntos · centro dentro: {prueba}")
     return anillos
 
 
