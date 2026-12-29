@@ -386,6 +386,57 @@ def segmento_overture(categoria):
     return "", 0
 
 
+LIMITE = os.path.join(CACHE, "alajuela_limite.json")
+
+
+def descargar_limite():
+    """Anillos del límite provincial de Alajuela, según OSM. Se cachea."""
+    if os.path.exists(LIMITE):
+        with open(LIMITE, encoding="utf-8") as fh:
+            return json.load(fh)
+    datos = descargar('[out:json][timeout:120];rel["ISO3166-2"="CR-A"];out geom;', intentos=2)
+    if not datos:
+        return None
+    anillos = []
+    for el in datos.get("elements", []):
+        for m in el.get("members", []):
+            geo = m.get("geometry") or []
+            if len(geo) >= 4:
+                anillos.append([[p["lon"], p["lat"]] for p in geo])
+    if not anillos:
+        return None
+    os.makedirs(CACHE, exist_ok=True)
+    with open(LIMITE, "w", encoding="utf-8") as fh:
+        json.dump(anillos, fh)
+    log(f"límite de Alajuela: {len(anillos)} anillos, "
+        f"{sum(len(a) for a in anillos)} puntos")
+    return anillos
+
+
+def dentro_de_anillo(x, y, anillo):
+    """Ray casting: ¿el punto (lon, lat) cae dentro del anillo?"""
+    adentro = False
+    j = len(anillo) - 1
+    for i in range(len(anillo)):
+        xi, yi = anillo[i]
+        xj, yj = anillo[j]
+        if (yi > y) != (yj > y):
+            if x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+                adentro = not adentro
+        j = i
+    return adentro
+
+
+def en_alajuela(lat, lon, anillos):
+    if not anillos or lat in ("", None) or lon in ("", None):
+        return True                                  # sin límite, no se filtra
+    try:
+        x, y = float(lon), float(lat)
+    except (TypeError, ValueError):
+        return True
+    return any(dentro_de_anillo(x, y, a) for a in anillos)
+
+
 def ingerir_overture(release=None, solo_con_contacto=True):
     """Trae lugares de Overture Maps: abierto, sin cuenta y sin factura.
 
@@ -429,10 +480,18 @@ def ingerir_overture(release=None, solo_con_contacto=True):
         log("Overture no respondió por ninguna vía")
         return 1
 
-    fichas, sin_segmento = [], 0
+    anillos = descargar_limite()
+    if anillos is None:
+        log("sin límite provincial: se filtra solo por el campo región")
+    fichas, sin_segmento, fuera = [], 0, 0
     for nombre, cat, tel, mail, web, lon, lat, loc, region in filas:
-        if region and "alajuela" not in norm(region) and "alajuela" not in norm(loc or ""):
-            continue                                    # fuera de la provincia
+        if anillos is not None:
+            if not en_alajuela(lat, lon, anillos):
+                fuera += 1
+                continue                                # fuera de la provincia de verdad
+        elif region and "alajuela" not in norm(region) and "alajuela" not in norm(loc or ""):
+            fuera += 1
+            continue
         segmento, prio = segmento_overture(cat)
         if not segmento:
             sin_segmento += 1
@@ -454,7 +513,7 @@ def ingerir_overture(release=None, solo_con_contacto=True):
             "estado_ficha": ("telefono_dudoso" if (tel and tel.startswith("+") and not tel.startswith("+506"))
                              else ("con_telefono" if tel else ("con_email" if mail else "sin_contacto"))),
         })
-    log(f"útiles {len(fichas)} · descartadas por categoría {sin_segmento}")
+    log(f"útiles {len(fichas)} · fuera de Alajuela {fuera} · descartadas por categoría {sin_segmento}")
     ingerir(fichas, {"fuente": "overture", "sin_segmento": sin_segmento})
     return 0
 
@@ -543,10 +602,15 @@ def main():
     p.add_argument("--overture", action="store_true",
                    help="traer lugares de Overture Maps (abierto, sin cuenta)")
     p.add_argument("--release", metavar="AAAA-MM-DD.N", help="versión de Overture a usar")
+    p.add_argument("--reconstruir", action="store_true",
+                   help="borrar la lista de Alajuela y rehacerla desde cero")
     p.add_argument("--resumen", action="store_true", help="estadísticas de lo acumulado")
     p.add_argument("--whatsapp", type=int, metavar="N", help="generar N mensajes de WhatsApp")
     a = p.parse_args()
 
+    if a.reconstruir and os.path.exists(ALAJUELA):
+        os.remove(ALAJUELA)
+        log("lista de Alajuela borrada: se reconstruye desde cero")
     if a.osm:
         datos = descargar(consulta_provincia())
         if not datos:
