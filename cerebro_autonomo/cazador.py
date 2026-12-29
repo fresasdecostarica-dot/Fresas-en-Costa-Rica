@@ -217,7 +217,8 @@ def normalizar(datos):
             "lat": lat, "lon": lon,
             "prioridad": prio,
             "calificacion": "alta" if prio >= 5 else ("media" if prio >= 3 else "baja"),
-            "estado_ficha": "con_telefono" if tel else ("con_email" if mail else "sin_contacto"),
+            "estado_ficha": ("telefono_dudoso" if (tel and tel.startswith("+") and not tel.startswith("+506"))
+                             else ("con_telefono" if tel else ("con_email" if mail else "sin_contacto"))),
         })
     return fichas, descartes
 
@@ -324,8 +325,15 @@ def resumen():
     con_tel = sum(1 for f in fichas if (f.get("telefono") or "").strip())
     print(f"Con teléfono    : {con_tel}")
     print(f"Sin contacto    : {sum(1 for f in fichas if f.get('estado_ficha')=='sin_contacto')}")
+    con_mail = sum(1 for f in fichas if (f.get("email") or "").strip())
+    contactables = con_tel + sum(1 for f in fichas
+                                 if not (f.get("telefono") or "").strip()
+                                 and (f.get("email") or "").strip())
     meta = 1000
-    print(f"Meta            : {meta} · faltan {max(0, meta-len(fichas))}")
+    print("")
+    print(f"Contactables    : {contactables} (teléfono {con_tel} · correo {con_mail})")
+    print(f"Meta contactables: {meta} · faltan {max(0, meta - contactables)}")
+    print(f"Fichas totales  : {len(fichas)} (identificadas, con o sin contacto)")
     print("\nPor segmento:")
     for seg, n in Counter(f["segmento"] for f in fichas).most_common():
         print(f"  {seg:16} {n}")
@@ -365,7 +373,9 @@ def generar_whatsapp(cantidad, solo_con_telefono=True):
         return []
     candidatas = [f for f in fichas if f.get("contactado") == "no"]
     if solo_con_telefono:
-        candidatas = [f for f in candidatas if (f.get("telefono") or "").strip()]
+        candidatas = [f for f in candidatas
+                      if (f.get("telefono") or "").strip()
+                      and f.get("estado_ficha") != "telefono_dudoso"]
     candidatas.sort(key=lambda f: (-int(f.get("prioridad") or 0), f.get("zona") or ""))
     elegidas = candidatas[:cantidad]
     os.makedirs(SALIDA, exist_ok=True)
