@@ -15,6 +15,7 @@ permissions:
 jobs:
   vigilar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Revisar el sitio publicado
         id: check
@@ -22,6 +23,17 @@ jobs:
           BASE="https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica"
           FALLOS=""
           NL=$'\n'
+
+          # Pages tarda ~30 s en publicar tras un merge: esperar antes de acusar
+          INTENTOS=0
+          while [ "$INTENTOS" -lt 12 ]; do
+            if curl -s "$BASE/" | grep -q "14.500"; then
+              echo "sitio actualizado tras $INTENTOS espera(s)"
+              break
+            fi
+            INTENTOS=$((INTENTOS + 1))
+            sleep 15
+          done
 
           CODIGO=$(curl -s -o /dev/null -w "%{http_code}" "$BASE/" || echo "000")
           echo "portada: HTTP $CODIGO"
@@ -87,11 +99,11 @@ jobs:
           FALLOS: ${{ steps.check.outputs.FALLOS }}
         run: |
           BODY=$(printf "Revision automatica del sitio publicado en GitHub Pages.\n\n%s\n\nReferencia: precio canonico 14.500 estandar / 13.500 cliente frecuente (ADR-002)." "$FALLOS")
-          NUM=$(gh issue list --state open --search "Vigia in:title" --json number --jq '.[0].number' 2>/dev/null || true)
+          NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "Vigia in:title" --json number --jq '.[0].number' 2>/dev/null || true)
           if [ -n "$NUM" ] && [ "$NUM" != "null" ]; then
-            gh issue comment "$NUM" --body "$BODY"
+            gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "$BODY"
           else
-            gh issue create --title "Vigia: el sitio tiene un problema" --body "$BODY" || true
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "Vigia: el sitio tiene un problema" --body "$BODY" || true
           fi
           echo "::error::El vigia encontro problemas en el sitio."
           exit 1
