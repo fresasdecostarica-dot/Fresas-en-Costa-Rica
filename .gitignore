@@ -12,3 +12,4 @@ PAQUETE_COMPLETO_FRESAS_*.zip
 # Python y partes generadas
 __pycache__/
 cerebro_autonomo/INFORME_DIA.md
+cerebro_autonomo/datos/cache/

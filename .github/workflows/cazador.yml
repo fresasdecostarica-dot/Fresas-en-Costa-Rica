@@ -42,7 +42,8 @@ jobs:
           git config user.name "Cazador Alajuela"
           git config user.email "fresasdecostarica@gmail.com"
           git add cerebro_autonomo/datos/prospeccion_alajuela.csv \
-                  cerebro_autonomo/datos/cazador_estado.json
+                  cerebro_autonomo/datos/cazador_estado.json \
+                  cerebro_autonomo/datos/overture_ultimo.json || true
           if git diff --staged --quiet; then
             echo "Sin fichas nuevas en esta corrida."
           else
