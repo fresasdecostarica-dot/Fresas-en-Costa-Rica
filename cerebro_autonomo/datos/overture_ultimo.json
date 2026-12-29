@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "errores": [
+    "s3: BinderException: Binder Error: Referenced table \"categories\" not found!\nCandidate tables: \"read_parquet\"\n\nLINE 5:                phones[1]                AS tel,\n                        ^^^^^^^^^^^^^^^^^^",
+    "https: InvalidInputException: Invalid Input Error: Globs (`*`) for generic HTTP file is are not supported.\nConsider `SET allow_asterisks_in_http_paths = true;` to allow this behaviour\n\nLINE 12: ...   FROM read_parquet('https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=places/type...\n           "
+  ],
+  "release": "2026-12-16.0",
+  "cuando": "2026-12-29T20:21:26+00:00"
+}
