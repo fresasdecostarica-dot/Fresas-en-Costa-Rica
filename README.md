@@ -60,7 +60,7 @@ Las pruebas de cálculo de `assets/js/math.js` cubren la suite y operaciones pur
 
 ## Principios de cálculo y datos
 
-- Fresa congelada: presentación de referencia **5 kg por pack**; precio estándar **₡13.000** y referencia de cliente frecuente **₡11.000**. Son datos editables y se solicita confirmar vigencia y condiciones en el sitio principal.
+- Fresa congelada: presentación de referencia **5 kg por pack**; precio estándar **₡14.500** y referencia de cliente frecuente **₡13.500**, alineados al catálogo principal y confirmados el **29-dic-2026**. Son datos editables y se solicita confirmar vigencia y condiciones en el sitio principal. Son datos editables y se solicita confirmar vigencia y condiciones en el sitio principal.
 - Criterios B2B mostrados para consulta: primer pedido consolidado de al menos **3 packs / 15 kg**, o compra recurrente programada de al menos **1 pack semanal**. El indicador no es una aprobación comercial.
 - No se publican precios de pulpa ni jalea.
 - No se inventan porciones, rendimiento, merma, temperatura segura, vida útil, plazo de preparación, valores nutricionales, inventario de proveedor, disponibilidad, entrega, ahorro ni precio de venta recomendado.

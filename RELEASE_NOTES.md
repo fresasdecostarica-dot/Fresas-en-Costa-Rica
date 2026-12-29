@@ -1,3 +1,39 @@
+# Actualización de datos · 29 de diciembre de 2026
+
+## Motivo
+
+El catálogo principal publicado registraba **₡14.500** estándar y **₡13.500** de cliente frecuente para el pack de 5 kg de fresa congelada, mientras estas herramientas seguían precargando **₡13.000 / ₡11.000** y el aviso del costeo los presentaba como «valores autorizados». El propietario confirmó el 29-dic-2026 que rige el precio del catálogo principal.
+
+## Cambios
+
+- `herramientas/costeo/`: presets y aviso actualizados a ₡14.500 estándar y ₡13.500 cliente frecuente, con fecha de confirmación visible.
+- `herramientas/solicitud/`: presets, valores iniciales de resultado y mensaje de referencia actualizados al mismo precio.
+- `assets/js/costing.js` y `assets/js/request.js`: presets, fila inicial y valores de reinicio alineados.
+- `README.md`: dato de referencia actualizado y fechado.
+- `tests/validate_site.py`: la guarda ahora exige el precio vigente y **falla** si reaparece ₡13.000 / ₡11.000 en una página con fresa congelada.
+
+## Decisiones registradas del propietario
+
+1. Fresa congelada, pack de 5 kg: **₡14.500** estándar y **₡13.500** cliente frecuente (prevalece el catálogo principal).
+2. Pulpa, pack de 5 kg: **₡12.000 desde el 1-ene-2027**. El precio de pulpa no se publica en estas herramientas; solo aplica al catálogo principal y a la atención humana.
+3. Logística: rigen las **tarifas planas por zona** del catálogo principal; el esquema de ₡200/km del acta interna queda como antecedente y no se comunica al cliente.
+
+## Alcance
+
+Los precios siguen siendo referencias editables: las páginas no confirman disponibilidad, elegibilidad ni condiciones. Este paquete **no se publicó**; queda listo en la rama de trabajo para revisión y autorización expresa antes de fusionar a `main`.
+
+## Validaciones
+
+```bash
+python3 tests/validate_site.py
+node tests/test_math.js
+for f in assets/js/*.js; do node --check "$f"; done
+```
+
+Resultado: `PASS · 754 static integrity checks across 15 indexable pages plus 404`, pruebas de cálculo en verde y sintaxis JavaScript correcta.
+
+---
+
 # Release 1.1 · Diez herramientas adicionales
 
 ## Entrega

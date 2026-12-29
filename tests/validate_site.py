@@ -308,8 +308,10 @@ for relative in INDEXABLE:
     text = (ROOT / relative).read_text(encoding="utf-8").lower()
     if re.search(r"(?:₡|crc\s*)\s?[\d,.]+.{0,35}(?:pulpa|jalea)|(?:pulpa|jalea).{0,35}(?:₡|crc\s*)\s?[\d,.]+", text):
         fail(f"{relative}: unapproved pulp/jam price detected")
-    if "fresa congelada" in text and ("13000" in text or "13.000" in text) and ("11000" not in text and "11.000" not in text):
+    if "fresa congelada" in text and ("14500" in text or "14.500" in text) and ("13500" not in text and "13.500" not in text):
         fail(f"{relative}: standard price present without frequent-customer reference")
+    if "fresa congelada" in text and ("13000" in text or "13.000" in text or "11000" in text or "11.000" in text):
+        fail(f"{relative}: stale frozen-strawberry price present (expected the catalog price)")
     checks += 1
 
 if errors:
