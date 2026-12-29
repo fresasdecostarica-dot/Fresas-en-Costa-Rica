@@ -319,6 +319,33 @@ def ingerir(fichas, descartes):
     return estado
 
 
+CUERPO_SQL = """
+        SELECT names.primary            AS nombre,
+               categories.primary       AS categoria,
+               phones[1]                AS tel,
+               emails[1]                AS mail,
+               websites[1]              AS web,
+               bbox.xmin                AS lon,
+               bbox.ymin                AS lat,
+               addresses[1].locality    AS localidad,
+               addresses[1].region      AS region
+        FROM read_parquet('{ruta}')
+        WHERE bbox.xmin BETWEEN -85.95 AND -84.05
+          AND bbox.ymin BETWEEN   9.85 AND  11.25
+          AND names.primary IS NOT NULL
+"""
+
+DIAG = os.path.join(DATOS, "overture_ultimo.json")
+
+
+def diag(**datos):
+    """Deja constancia del intento en un archivo, para leerlo sin depender de los logs."""
+    datos["cuando"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    os.makedirs(DATOS, exist_ok=True)
+    with open(DIAG, "w", encoding="utf-8") as fh:
+        json.dump(datos, fh, ensure_ascii=False, indent=2)
+
+
 SEGMENTOS_OVERTURE = {
     "ice_cream": ("Heladería", 5),
     "frozen": ("Congelados", 5),
@@ -359,47 +386,47 @@ def segmento_overture(categoria):
 
 
 def ingerir_overture(release=None, solo_con_contacto=True):
-    """Trae lugares de Overture Maps (licencia abierta, sin cuenta ni pago).
+    """Trae lugares de Overture Maps: abierto, sin cuenta y sin factura.
 
-    Overture publica la base en S3 abierto. Se consulta con DuckDB, que lee
-    remoto y solo baja los bloques del área pedida.
+    Overture publica su base en S3 público. DuckDB la lee en remoto y solo baja
+    los bloques del área pedida. Se prueban dos vías (s3 y https) y el resultado
+    queda anotado en datos/overture_ultimo.json.
     """
     try:
         import duckdb
     except ImportError:
         log("falta duckdb: pip install duckdb")
+        diag(ok=False, errores=["duckdb no instalado"])
         return 1
 
     rel = release or OVERTURE_RELEASE
-    ruta = OVERTURE_BASE.format(rel=rel)
-    # Caja que cubre la provincia de Alajuela (Poás, Grecia, San Ramón, San Carlos, Upala…)
-    sql = f"""
-        INSTALL httpfs; LOAD httpfs;
-        SELECT names.primary            AS nombre,
-               categories.primary       AS categoria,
-               phones[1]                AS tel,
-               emails[1]                AS mail,
-               websites[1]              AS web,
-               bbox.xmin                AS lon,
-               bbox.ymin                AS lat,
-               addresses[1].locality    AS localidad,
-               addresses[1].region      AS region
-        FROM read_parquet('{ruta}')
-        WHERE bbox.xmin BETWEEN -85.95 AND -84.05
-          AND bbox.ymin BETWEEN   9.85 AND  11.25
-          AND names.primary IS NOT NULL
-          {'' if not solo_con_contacto else 'AND (phones IS NOT NULL OR emails IS NOT NULL)'}
-    """
-    log(f"consultando Overture {rel} (esto tarda un par de minutos)…")
-    try:
-        con = duckdb.connect()
-        filas = con.execute(sql).fetchall()
-        con.close()
-    except Exception as e:                              # noqa: BLE001
-        log(f"Overture falló: {type(e).__name__}: {e}")
+    sql_base = "INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2';\n" + CUERPO_SQL
+    if solo_con_contacto:
+        sql_base += "\n          AND (phones IS NOT NULL OR emails IS NOT NULL)\n"
+
+    rutas = [
+        ("s3", OVERTURE_BASE.format(rel=rel)),
+        ("https", "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/"
+                  f"release/{rel}/theme=places/type=place/*.parquet"),
+    ]
+    filas, errores = None, []
+    for etiqueta, ruta in rutas:
+        try:
+            con = duckdb.connect()
+            filas = con.execute(sql_base.format(ruta=ruta)).fetchall()
+            con.close()
+            diag(ok=True, via=etiqueta, filas=len(filas), release=rel)
+            log(f"Overture respondió por {etiqueta}: {len(filas)} lugares")
+            break
+        except Exception as e:                          # noqa: BLE001
+            errores.append(f"{etiqueta}: {type(e).__name__}: {str(e)[:300]}")
+            log(f"intento {etiqueta} falló: {type(e).__name__}: {str(e)[:160]}")
+
+    if filas is None:
+        diag(ok=False, errores=errores, release=rel)
+        log("Overture no respondió por ninguna vía")
         return 1
 
-    log(f"Overture devolvió {len(filas)} lugares con contacto en el área")
     fichas, sin_segmento = [], 0
     for nombre, cat, tel, mail, web, lon, lat, loc, region in filas:
         if region and "alajuela" not in norm(region) and "alajuela" not in norm(loc or ""):
