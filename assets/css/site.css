@@ -454,3 +454,10 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #c43f50;
   body.printing-labels #label-print-sheet { display: grid !important; position: absolute; inset: 0 auto auto 0; width: 100%; grid-template-columns: repeat(2, minmax(0,1fr)); margin: 0; padding: 6mm; }
   body.printing-labels .sticker-label { min-height: 40mm; border: 1px solid #777; border-radius: 0; color: #000; background: #fff; break-inside: avoid; }
 }
+
+/* Bloque de precio y pasos de compra · portada */
+.precio-pack { margin: .35rem 0 .25rem; font-size: 1.05rem; line-height: 1.5; }
+.precio-pack strong { font-size: 1.35rem; letter-spacing: -.01em; }
+.precio-nota { margin: 0; font-size: .9rem; opacity: .78; }
+.pasos-compra { margin: .9rem 0 0; padding-left: 1.1rem; display: grid; gap: .45rem; font-size: .95rem; }
+.pasos-compra li { padding-left: .1rem; }

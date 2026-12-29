@@ -244,6 +244,15 @@ def generar_emls():
 
 
 def _credenciales():
+    # 1) Variables de entorno: nunca tocan el disco
+    if os.environ.get("SMTP_USER") and os.environ.get("SMTP_PASS"):
+        return {
+            "SMTP_USER": os.environ["SMTP_USER"],
+            "SMTP_PASS": os.environ["SMTP_PASS"],
+            "SMTP_HOST": os.environ.get("SMTP_HOST", "smtp.gmail.com"),
+            "SMTP_PORT": os.environ.get("SMTP_PORT", "587"),
+        }
+    # 2) Archivo .env local (ignorado por git)
     ruta = D(".env")
     if not os.path.exists(ruta):
         return None
@@ -323,6 +332,66 @@ def marcar(pid, estado):
 
 
 # ---------------------------------------------------------------------- estado
+CUERPO_SEGUIMIENTO = """Hola, equipo de {empresa}:
+
+Le escribo de nuevo, breve, por si el correo anterior quedó entre los pendientes.
+
+Solo dos datos por si sirven para decidir:
+- Pack de 5 kg de fresa congelada: ₡14.500, o ₡13.500 si son cliente frecuente.
+- Pago 50% de anticipo por SINPE y 50% contra entrega, con factura electrónica.
+
+Si hoy no es el momento, dígamelo y no le escribo más por este canal. Si sí, respondo
+con disponibilidad y fecha de entrega en cuanto me confirme la zona.
+
+Gracias.
+
+Fresas de Costa Rica
+fresasdecostarica@gmail.com · WhatsApp +506 6065 1612
+"""
+
+
+def revisar():
+    """Lista los correos detenidos por dirección dudosa."""
+    cola = leer_csv(COLA)
+    pend = [c for c in cola if c.get("estado") == "revisar_direccion"]
+    print(f"{len(pend)} direcciones por verificar antes de escribir:")
+    for c in pend:
+        print(f"  {c['prospecto']:22} {c['email']:34} {c.get('notas','')}")
+    return pend
+
+
+def seguimiento(dias=3):
+    """Prepara el segundo correo para quien no respondió tras N días."""
+    cola = leer_csv(COLA)
+    hoy = datetime.date.today()
+    objetivos = []
+    for c in cola:
+        if c.get("estado") != "enviado":
+            continue
+        try:
+            f = datetime.datetime.strptime(c["fecha_envio"][:10], "%Y-%m-%d").date()
+        except Exception:  # noqa: BLE001
+            continue
+        if (hoy - f).days >= dias:
+            objetivos.append(c)
+    if not objetivos:
+        print(f"Sin seguimientos: nadie lleva {dias} días desde el envío.")
+        return []
+    os.makedirs(D("salida", "seguimiento"), exist_ok=True)
+    for c in objetivos:
+        msg = EmailMessage()
+        msg["From"] = os.environ.get("FCR_FROM", "fresasdecostarica@gmail.com")
+        msg["To"] = c["email"]
+        msg["Subject"] = "Re: " + c["asunto"]
+        msg.set_content(CUERPO_SEGUIMIENTO.format(empresa=c["prospecto"]))
+        with open(D("salida", "seguimiento", f"{c['id']}.eml"), "wb") as f:
+            f.write(bytes(msg))
+    log(f"seguimiento: {len(objetivos)} correos preparados en salida/seguimiento/")
+    for c in objetivos:
+        print(f"  preparado: {c['prospecto']} <{c['email']}>")
+    return objetivos
+
+
 def estado():
     cola = leer_csv(COLA)
     pros = leer_csv(PROS)
@@ -333,6 +402,9 @@ def estado():
     print(f"Cola B2B      : {dict(cc)}")
     print(f"Prospectos    : {len(pros)} fichas · contactados {sum(1 for p in pros if p.get('contactado')=='si')}")
     print(f"Consultas     : {len(seg)} registradas")
+    rev = sum(1 for c in cola if c.get("estado") == "revisar_direccion")
+    if rev:
+        print(f"Por revisar   : {rev} direcciones dudosas (comando: revisar)")
     m = leer_json(HUECOS, {})
     if m:
         abiertos = [k for k, v in m.items() if not v.get("ok")]
@@ -364,6 +436,9 @@ def main():
     sub.add_parser("plan")
     sub.add_parser("estado")
     sub.add_parser("informe")
+    sub.add_parser("revisar")
+    ps = sub.add_parser("seguimiento")
+    ps.add_argument("--dias", type=int, default=3)
 
     pe = sub.add_parser("emails")
     pe.add_argument("--generar", action="store_true")
@@ -385,6 +460,10 @@ def main():
             print(f"{i}. {accion}\n   → {cmd}")
     elif a.cmd == "estado":
         estado()
+    elif a.cmd == "revisar":
+        revisar()
+    elif a.cmd == "seguimiento":
+        seguimiento(a.dias)
     elif a.cmd == "informe":
         informe()
     elif a.cmd == "emails":

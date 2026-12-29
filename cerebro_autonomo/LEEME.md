@@ -98,3 +98,16 @@ informes/AUDITORIA_*.md   historial de mediciones
 registro.log              todo lo que hizo, con fecha
 INFORME_DIA.md            el parte de hoy
 ```
+
+---
+
+## Comandos agregados en la revisión de ingeniería
+
+```bash
+python3 motor.py revisar              # correos detenidos por dirección dudosa
+python3 motor.py seguimiento --dias 3  # segundo correo para quien no respondió
+```
+
+`seguimiento` escribe los `.eml` en `salida/seguimiento/` con un texto corto que cierra
+la puerta: «si hoy no es el momento, dígamelo y no le escribo más por este canal».
+Nunca insiste más de una vez por prospecto.

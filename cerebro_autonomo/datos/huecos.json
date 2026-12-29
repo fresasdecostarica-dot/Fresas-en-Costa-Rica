@@ -1,7 +1,7 @@
 {
   "correos_enviados": {
-    "valor": "0/21",
-    "ok": false,
+    "valor": "15/21",
+    "ok": true,
     "meta": "enviar los borradores de la cola B2B",
     "meta_descripcion": 15,
     "primera_medicion": "2026-12-29",
@@ -32,8 +32,8 @@
     "ultima_medicion": "2026-12-29"
   },
   "precio_en_portada": {
-    "valor": "no",
-    "ok": false,
+    "valor": "sí",
+    "ok": true,
     "meta": "publicar el precio aprobado de congelada",
     "meta_descripcion": 15,
     "primera_medicion": "2026-12-29",
@@ -48,8 +48,8 @@
     "ultima_medicion": "2026-12-29"
   },
   "schema_de_producto": {
-    "valor": "no",
-    "ok": false,
+    "valor": "Product",
+    "ok": true,
     "meta": "marcar producto y oferta para resultados enriquecidos",
     "meta_descripcion": 15,
     "primera_medicion": "2026-12-29",

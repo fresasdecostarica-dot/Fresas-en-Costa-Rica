@@ -1,22 +1,22 @@
-id,prospecto,email,asunto,estado,intentos,fecha_envio,ultimo_error,notas
-r2489560992186671757,360 Café,360cafecr@gmail.com,Pulpa de fresa para bebidas de 360 Café,pendiente,0,,,importado de la hoja Cola de envío B2B
-r-4038221804197082891,Heladísimo,comercial@heladisimocr.com,Mermelada o pulpa para preparaciones con fresa,pendiente,0,,,importado de la hoja Cola de envío B2B
-r8462260041991377453,POPS,servicioalcliente@pops.co.cr,Proceso para presentar ingredientes a compras/abastecimiento,pendiente,0,,,importado de la hoja Cola de envío B2B
-r-7449675913617274868,Spoon,servicioalconsumidor@fascr.com,¿Cuál es el canal de proveedores de ingredientes?,pendiente,0,,,importado de la hoja Cola de envío B2B
-r7960638233127352040,CPK,info@cpkcostarica.com,Pulpa natural para bebidas con fresa de CPK,pendiente,0,,,importado de la hoja Cola de envío B2B
-r-884276798079949538,Granier,comercial@graniercr.com,Propuesta de fresa para repostería y bebidas de Granier,pendiente,0,,,importado de la hoja Cola de envío B2B
-r77523883427840897,Sentido Norte,Hostess@casachameleonhotels.com,Consulta para el equipo de cocina de Sentido Norte,pendiente,0,,,importado de la hoja Cola de envío B2B
-r4204738624555428779,Papaya Restaurant,info@conchalcr.com,¿Sigue vigente el smoothie de fresa de Papaya Restaurant?,pendiente,0,,,importado de la hoja Cola de envío B2B
-r-2576169973650991770,Cafeoteca,hola@cafeotecacostarica.com,¿Usan fresa en alguna bebida o postre?,pendiente,0,,,importado de la hoja Cola de envío B2B
-r6782148474420952815,Pamperitos,pamperitos2019@gmail.com,Pulpa natural para sus sabores de fresa,pendiente,0,,,importado de la hoja Cola de envío B2B
-r-2128109500481391808,Café Mundo,cafemundocr@hotmail.com,Confirmación de menú con fresa y canal de compras,pendiente,0,,,importado de la hoja Cola de envío B2B
-r7928417713160320854,Azaleas,hola@azaleascafeymas.com,Mermelada con trozos para sus preparaciones de fresa,pendiente,0,,,importado de la hoja Cola de envío B2B
-r-5250583722352419211,Azura,info@azuraresorts.com,Propuesta de ingredientes de fresa para Azura,pendiente,0,,,importado de la hoja Cola de envío B2B
-r3177695592172628082,Kafó,info@kafo.cr,Fresa para smoothies: consulta de requisitos técnicos,pendiente,0,,,importado de la hoja Cola de envío B2B
-r-2810177496265779081,PiCNiC,info@cultivocr.com,Pulpa natural de fresa para bebidas y cocina,pendiente,0,,,importado de la hoja Cola de envío B2B
-r-1613995707951046787,El Colibrí,colibricarrillo@yahoo.com.ar,Consulta de ingredientes para restaurante y catering,pendiente,0,,,importado de la hoja Cola de envío B2B
-r-2867378264874559106,Hilton Garden Inn,SJOLA_Reservaciones@hilton.com,Canal para presentar un producto local a Alimentos y Bebidas,pendiente,0,,,importado de la hoja Cola de envío B2B
-r-6366626999017680878,Aromía,aromiacontabilidad@gmail.com,¿A quién consultar por abastecimiento de fresa?,pendiente,0,,,importado de la hoja Cola de envío B2B
-r-4942655913500552539,Tree House,reservaciones@treehouse.cr,Consulta de abastecimiento para su tarta con fresa,pendiente,0,,,importado de la hoja Cola de envío B2B
-r5915609658442587462,Latitud 10° Norte,w.lirwh.ww@whotels.com,Pulpa de fresa para el sorbete de Latitud 10° Norte,pendiente,0,,,importado de la hoja Cola de envío B2B
-r559962924389755526,Joyca Food,info@joycafood.com,Consulta sobre posibles categorías complementarias de fruta,pendiente,0,,,importado de la hoja Cola de envío B2B
+id,prospecto,email,asunto,estado,intentos,fecha_envio,ultimo_error,notas,message_id
+r2489560992186671757,360 Café,360cafecr@gmail.com,Pulpa de fresa para bebidas de 360 Café,enviado,1,2026-12-29 04:05:23,,importado de la hoja Cola de envío B2B,1a2bff8d3700b31e
+r-4038221804197082891,Heladísimo,comercial@heladisimocr.com,Mermelada o pulpa para preparaciones con fresa,enviado,1,2026-12-29 04:05:23,,importado de la hoja Cola de envío B2B,1a2bff8d6d90b7de
+r8462260041991377453,POPS,servicioalcliente@pops.co.cr,Proceso para presentar ingredientes a compras/abastecimiento,enviado,1,2026-12-29 04:05:23,,importado de la hoja Cola de envío B2B,1a2bff8dae2d3246
+r-7449675913617274868,Spoon,servicioalconsumidor@fascr.com,¿Cuál es el canal de proveedores de ingredientes?,enviado,1,2026-12-29 04:05:23,,importado de la hoja Cola de envío B2B,1a2bff8df60c7cd2
+r7960638233127352040,CPK,info@cpkcostarica.com,Pulpa natural para bebidas con fresa de CPK,enviado,1,2026-12-29 04:05:23,,importado de la hoja Cola de envío B2B,1a2bff8e28a54d54
+r-884276798079949538,Granier,comercial@graniercr.com,Propuesta de fresa para repostería y bebidas de Granier,enviado,1,2026-12-29 04:05:23,,importado de la hoja Cola de envío B2B,1a2bff9165e72643
+r77523883427840897,Sentido Norte,Hostess@casachameleonhotels.com,Consulta para el equipo de cocina de Sentido Norte,revisar_direccion,0,,,"Hostess@casachameleonhotels.com — buzón de recepción, no de compras",
+r4204738624555428779,Papaya Restaurant,info@conchalcr.com,¿Sigue vigente el smoothie de fresa de Papaya Restaurant?,enviado,1,2026-12-29 04:05:23,,importado de la hoja Cola de envío B2B,1a2bff91d768c62f
+r-2576169973650991770,Cafeoteca,hola@cafeotecacostarica.com,¿Usan fresa en alguna bebida o postre?,enviado,1,2026-12-29 04:05:23,,importado de la hoja Cola de envío B2B,1a2bff9205b560e5
+r6782148474420952815,Pamperitos,pamperitos2019@gmail.com,Pulpa natural para sus sabores de fresa,enviado,1,2026-12-29 04:05:23,,importado de la hoja Cola de envío B2B,1a2bff924f148bd7
+r-2128109500481391808,Café Mundo,cafemundocr@hotmail.com,Confirmación de menú con fresa y canal de compras,enviado,1,2026-12-29 04:05:23,,importado de la hoja Cola de envío B2B,1a2bff928d848be0
+r7928417713160320854,Azaleas,hola@azaleascafeymas.com,Mermelada con trozos para sus preparaciones de fresa,enviado,1,2026-12-29 04:05:23,,importado de la hoja Cola de envío B2B,1a2bff92ca8eb667
+r-5250583722352419211,Azura,info@azuraresorts.com,Propuesta de ingredientes de fresa para Azura,enviado,1,2026-12-29 04:05:23,,importado de la hoja Cola de envío B2B,1a2bff9309bffae5
+r3177695592172628082,Kafó,info@kafo.cr,Fresa para smoothies: consulta de requisitos técnicos,enviado,1,2026-12-29 04:05:23,,importado de la hoja Cola de envío B2B,1a2bff934971f926
+r-2810177496265779081,PiCNiC,info@cultivocr.com,Pulpa natural de fresa para bebidas y cocina,enviado,1,2026-12-29 04:05:23,,importado de la hoja Cola de envío B2B,1a2bff9488410688
+r-1613995707951046787,El Colibrí,colibricarrillo@yahoo.com.ar,Consulta de ingredientes para restaurante y catering,revisar_direccion,0,,,dominio .com.ar para un restaurante en Costa Rica: dirección dudosa,
+r-2867378264874559106,Hilton Garden Inn,SJOLA_Reservaciones@hilton.com,Canal para presentar un producto local a Alimentos y Bebidas,revisar_direccion,0,,,"SJOLA_Reservaciones@hilton.com — código de propiedad, no de A&B",
+r-6366626999017680878,Aromía,aromiacontabilidad@gmail.com,¿A quién consultar por abastecimiento de fresa?,revisar_direccion,0,,,"aromiacontabilidad@gmail.com — es contabilidad, no abastecimiento",
+r-4942655913500552539,Tree House,reservaciones@treehouse.cr,Consulta de abastecimiento para su tarta con fresa,enviado,1,2026-12-29 04:05:23,,importado de la hoja Cola de envío B2B,1a2bff94e684a981
+r5915609658442587462,Latitud 10° Norte,w.lirwh.ww@whotels.com,Pulpa de fresa para el sorbete de Latitud 10° Norte,revisar_direccion,0,,,"w.lirwh.ww@whotels.com — dirección mal formada, parece error de extracción",
+r559962924389755526,Joyca Food,info@joycafood.com,Consulta sobre posibles categorías complementarias de fruta,pendiente,0,,,reintentar: el conector alcanzó su límite de envío en esta sesión,
