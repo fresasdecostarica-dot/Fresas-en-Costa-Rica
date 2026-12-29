@@ -8,3 +8,7 @@ cerebro_autonomo/cron.log
 cerebro_autonomo/salida/
 cerebro_autonomo/informes/
 PAQUETE_COMPLETO_FRESAS_*.zip
+
+# Python y partes generadas
+__pycache__/
+cerebro_autonomo/INFORME_DIA.md
