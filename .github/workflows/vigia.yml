@@ -45,6 +45,17 @@ jobs:
             fi
           done
 
+          PORTADA=$(curl -s "$BASE/" || true)
+          if ! echo "$PORTADA" | grep -q "14.500"; then
+            FALLOS="${FALLOS}- La portada no muestra el precio 14.500${NL}"
+          fi
+          if ! echo "$PORTADA" | grep -q "13.500"; then
+            FALLOS="${FALLOS}- La portada no muestra el precio 13.500${NL}"
+          fi
+          if ! echo "$PORTADA" | grep -q '"Product"'; then
+            FALLOS="${FALLOS}- La portada perdio los datos estructurados de Product${NL}"
+          fi
+
           N=$(curl -s "$BASE/sitemap.xml" | grep -c "<loc>" || true)
           echo "sitemap: $N URL"
           if [ "$N" != "15" ]; then
