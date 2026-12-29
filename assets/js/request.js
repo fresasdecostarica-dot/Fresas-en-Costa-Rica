@@ -91,8 +91,8 @@
       freqLabel,
       unitPrice > 0 ? `Referencia seleccionada: ${money(unitPrice)} por pack` : '',
       unitPrice > 0 ? `Subtotal matemático de referencia: ${money(subtotal)}` : '',
-      unitPrice > 0 && $('#price-reference').value === '11000' ? 'Precio cliente frecuente seleccionado; confirmar elegibilidad y vigencia.' : '',
-      unitPrice > 0 && $('#price-reference').value === '13000' ? 'Precio estándar seleccionado como referencia; confirmar vigencia.' : '',
+      unitPrice > 0 && $('#price-reference').value === '13500' ? 'Precio cliente frecuente seleccionado; confirmar elegibilidad y vigencia.' : '',
+      unitPrice > 0 && $('#price-reference').value === '14500' ? 'Precio estándar seleccionado como referencia; confirmar vigencia.' : '',
       $('#price-reference').value === 'custom' && unitPrice > 0 ? 'El precio personalizado fue ingresado por quien prepara la consulta; no es una tarifa confirmada.' : '',
       $('#business-whatsapp').value.trim() ? `WhatsApp de contacto: ${$('#business-whatsapp').value.trim()}` : '',
       $('#business-email').value.trim() ? `Correo de contacto: ${$('#business-email').value.trim()}` : '',
@@ -187,7 +187,7 @@
   $('#reset-request').addEventListener('click', () => {
     document.querySelectorAll('#business-form input, #business-form textarea').forEach(input => { if (input.type === 'number') input.value = input.id === 'business-packs' ? '1' : ''; else input.value = ''; });
     $('#business-type').selectedIndex = 0; $('#order-pattern').value = 'first'; $('#order-frequency').value = 'weekly';
-    $('#price-reference').value = '13000'; $('#custom-price').value = '';
+    $('#price-reference').value = '14500'; $('#custom-price').value = '';
     $('#home-title').value = 'Compra de la casa'; $('#home-date').value = ''; $('#home-notes').value = '';
     homeRowsHost.replaceChildren(); homeRowId = 0; addHomeRow();
     mode = 'business';

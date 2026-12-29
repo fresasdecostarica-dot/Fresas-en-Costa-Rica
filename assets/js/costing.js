@@ -5,7 +5,7 @@
   const number = ToolKit.number;
   const format = ToolKit.format;
   const money = (value) => ToolKit.crc(value, 0);
-  const presets = { 13000: 'standard', 11000: 'frequent' };
+  const presets = { 14500: 'standard', 13500: 'frequent' };
   let rowId = 0;
   let mode = 'business';
 
@@ -144,8 +144,8 @@
     window.location.href = '../solicitud/';
   });
 
-  const initial = addRow({ name: 'Fresa congelada', price: 13000, content: 5000, unit: 'g', used: '' });
-  initial.dataset.preset = '13000';
-  $('#strawberry-price-preset').value = '13000';
+  const initial = addRow({ name: 'Fresa congelada', price: 14500, content: 5000, unit: 'g', used: '' });
+  initial.dataset.preset = '14500';
+  $('#strawberry-price-preset').value = '14500';
   update();
 })();

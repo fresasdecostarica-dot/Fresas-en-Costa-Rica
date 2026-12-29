@@ -59,7 +59,7 @@
               <div class="field" id="frequency-field"><label for="order-frequency">Frecuencia programada</label><select class="select" id="order-frequency"><option value="weekly">Semanal · al menos 1 pack por semana</option><option value="fortnightly">Cada 2 semanas</option><option value="monthly">Mensual</option></select><span class="hint">El criterio de recurrencia es semanal.</span></div>
             </div>
             <div class="field-grid" style="margin-top:14px">
-              <div class="field"><label for="price-reference">Precio de referencia por pack de 5 kg</label><select class="select" id="price-reference"><option value="13000">Estándar · ₡13.000 por pack</option><option value="11000">Cliente frecuente · ₡11.000 por pack</option><option value="custom">Ingresar otro valor</option></select><span class="hint">Valores editables; confirma vigencia y elegibilidad.</span></div>
+              <div class="field"><label for="price-reference">Precio de referencia por pack de 5 kg</label><select class="select" id="price-reference"><option value="14500">Estándar · ₡14.500 por pack</option><option value="13500">Cliente frecuente · ₡13.500 por pack</option><option value="custom">Ingresar otro valor</option></select><span class="hint">Valores editables; confirma vigencia y elegibilidad.</span></div>
               <div class="field"><label for="custom-price">Precio por pack si es otro (CRC)</label><div class="input-prefix"><span>₡</span><input class="input" id="custom-price" type="number" min="0" step="1" placeholder="Solo si eliges otro" inputmode="decimal" disabled></div><span class="hint">Escribe CRC sin separador de miles. No se ofrecen precios de otros productos aquí.</span></div>
             </div>
             <div class="field-grid" style="margin-top:14px">
@@ -90,8 +90,8 @@
           <div class="result-main" id="business-summary-card"><div class="result-label">Volumen de referencia</div><div class="result-number"><span id="request-kg">5</span> <small>kg</small></div><div class="result-sub"><span id="request-pack-count">1</span> pack(s) de 5 kg</div></div>
           <div id="qualification" class="threshold-result is-muted" aria-live="polite">El indicador usa el tipo de compra y el volumen que ingreses. No representa aprobación comercial.</div>
           <div class="result-grid" id="price-estimate-grid">
-            <div class="result-tile"><div class="result-label">Precio seleccionado</div><strong id="request-unit-price">₡13.000</strong><small>Referencia editable / pack</small></div>
-            <div class="result-tile"><div class="result-label">Subtotal de referencia</div><strong id="request-subtotal">₡13.000</strong><small>Antes de confirmar condiciones</small></div>
+            <div class="result-tile"><div class="result-label">Precio seleccionado</div><strong id="request-unit-price">₡14.500</strong><small>Referencia editable / pack</small></div>
+            <div class="result-tile"><div class="result-label">Subtotal de referencia</div><strong id="request-subtotal">₡14.500</strong><small>Antes de confirmar condiciones</small></div>
           </div>
           <label class="field-label" for="generated-message" style="display:block;margin:17px 0 7px;color:rgba(255,255,255,.82)">Mensaje o lista de compra</label>
           <textarea class="generated-message" id="generated-message" readonly aria-label="Resumen generado, listo para copiar"></textarea>
