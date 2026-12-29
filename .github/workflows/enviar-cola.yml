@@ -1,0 +1,77 @@
+name: Enviar cola B2B
+
+# Corre solo de lunes a viernes. Si faltan los secretos, no envía nada y avisa.
+on:
+  schedule:
+    - cron: "0 12 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      cantidad:
+        description: "Cuantos correos enviar en esta corrida"
+        required: false
+        default: "5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: envio-b2b
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Comprobar que este todo configurado
+        id: cred
+        env:
+          USUARIO: ${{ secrets.SMTP_USER }}
+          CLAVE: ${{ secrets.SMTP_PASS }}
+          AUTORIZADO: ${{ secrets.FCR_AUTORIZADO }}
+        run: |
+          if [ -z "$USUARIO" ] || [ -z "$CLAVE" ]; then
+            echo "listo=no" >> "$GITHUB_OUTPUT"
+            echo "::notice::En pausa: faltan los secretos SMTP_USER y SMTP_PASS."
+          elif [ "$AUTORIZADO" != "si" ]; then
+            echo "listo=no" >> "$GITHUB_OUTPUT"
+            echo "::notice::En pausa: falta el secreto FCR_AUTORIZADO con valor si."
+          else
+            echo "listo=si" >> "$GITHUB_OUTPUT"
+            echo "Configuracion completa. Se procede a enviar."
+          fi
+
+      - name: Preparar credenciales y liberar el seguro
+        if: steps.cred.outputs.listo == 'si'
+        env:
+          USUARIO: ${{ secrets.SMTP_USER }}
+          CLAVE: ${{ secrets.SMTP_PASS }}
+        run: |
+          umask 077
+          printf 'SMTP_HOST=smtp.gmail.com\nSMTP_PORT=587\nSMTP_USER=%s\nSMTP_PASS=%s\n' "$USUARIO" "$CLAVE" > cerebro_autonomo/.env
+          python3 cerebro_autonomo/motor.py autorizar --nota "GitHub Actions con FCR_AUTORIZADO=si"
+
+      - name: Enviar el lote del dia
+        if: steps.cred.outputs.listo == 'si'
+        run: |
+          N="${{ github.event.inputs.cantidad }}"
+          if [ -z "$N" ]; then N=5; fi
+          python3 cerebro_autonomo/motor.py emails --enviar "$N"
+
+      - name: Borrar credenciales y guardar el estado
+        if: steps.cred.outputs.listo == 'si'
+        run: |
+          rm -f cerebro_autonomo/.env cerebro_autonomo/datos/.autorizado
+          git config user.name "Cerebro autonomo"
+          git config user.email "cerebro@fresasdecostarica.local"
+          git add cerebro_autonomo/datos/cola_envio.csv
+          git diff --staged --quiet || git commit -m "Cerebro: registro de envios $(date -u +%F)"
+          git push
+
+      - name: Resumen del embudo
+        run: python3 cerebro_autonomo/motor.py estado
