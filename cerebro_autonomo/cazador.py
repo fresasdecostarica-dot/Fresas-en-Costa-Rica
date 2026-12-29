@@ -321,7 +321,7 @@ def ingerir(fichas, descartes):
 
 CUERPO_SQL = """
         SELECT names.primary            AS nombre,
-               categories.primary       AS categoria,
+               COALESCE(taxonomy.primary, basic_category) AS categoria,
                phones[1]                AS tel,
                emails[1]                AS mail,
                websites[1]              AS web,
@@ -333,6 +333,7 @@ CUERPO_SQL = """
         WHERE bbox.xmin BETWEEN -85.95 AND -84.05
           AND bbox.ymin BETWEEN   9.85 AND  11.25
           AND names.primary IS NOT NULL
+          AND (operating_status IS NULL OR operating_status <> 'permanently_closed')
 """
 
 DIAG = os.path.join(DATOS, "overture_ultimo.json")
@@ -400,7 +401,8 @@ def ingerir_overture(release=None, solo_con_contacto=True):
         return 1
 
     rel = release or OVERTURE_RELEASE
-    sql_base = "INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2';\n" + CUERPO_SQL
+    sql_base = ("INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2'; "
+                "SET allow_asterisks_in_http_paths=true;\n") + CUERPO_SQL
     if solo_con_contacto:
         sql_base += "\n          AND (phones IS NOT NULL OR emails IS NOT NULL)\n"
 
