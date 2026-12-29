@@ -244,6 +244,15 @@ def generar_emls():
 
 
 def _credenciales():
+    # 1) Variables de entorno: nunca tocan el disco
+    if os.environ.get("SMTP_USER") and os.environ.get("SMTP_PASS"):
+        return {
+            "SMTP_USER": os.environ["SMTP_USER"],
+            "SMTP_PASS": os.environ["SMTP_PASS"],
+            "SMTP_HOST": os.environ.get("SMTP_HOST", "smtp.gmail.com"),
+            "SMTP_PORT": os.environ.get("SMTP_PORT", "587"),
+        }
+    # 2) Archivo .env local (ignorado por git)
     ruta = D(".env")
     if not os.path.exists(ruta):
         return None
