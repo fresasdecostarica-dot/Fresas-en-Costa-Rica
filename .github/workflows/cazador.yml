@@ -1,0 +1,45 @@
+name: Cazador de clientes Alajuela
+
+# Corre cada 6 horas, todos los días. Sin intervención.
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: cazador
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  cazar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Descargar negocios de Alajuela y actualizar la lista
+        run: python3 cerebro_autonomo/cazador.py --osm
+
+      - name: Resumen
+        run: python3 cerebro_autonomo/cazador.py --resumen
+
+      - name: Guardar avance
+        run: |
+          git config user.name "Cazador Alajuela"
+          git config user.email "fresasdecostarica@gmail.com"
+          git add cerebro_autonomo/datos/prospeccion_alajuela.csv \
+                  cerebro_autonomo/datos/cazador_estado.json
+          if git diff --staged --quiet; then
+            echo "Sin fichas nuevas en esta corrida."
+          else
+            TOTAL=$(python3 -c "import json;print(json.load(open('cerebro_autonomo/datos/cazador_estado.json'))['total_fichas'])")
+            git commit -m "Cazador: lista de Alajuela actualizada (${TOTAL} fichas)"
+            git push
+          fi
