@@ -1,0 +1,416 @@
+#!/usr/bin/env python3
+"""Cazador de clientes B2B en Alajuela · Fresas de Costa Rica
+
+Fuente: OpenStreetMap (Overpass API), datos abiertos ODbL.
+Busca hoteles, restaurantes, sodas, cafeterías, heladerías, bares, pulperías,
+supermercados y revendedores en la provincia de Alajuela, los depura, los
+puntúa y arma la cola de contacto por WhatsApp.
+
+No inventa empresas ni contactos: todo sale de OSM con su identificador.
+Si un negocio no tiene teléfono en OSM, se guarda igual pero marcado
+`sin_contacto` para que una persona lo busque a mano.
+
+Uso:
+    python3 cazador.py --osm                 # descarga e ingiere toda la provincia
+    python3 cazador.py --desde-json f.json   # ingiere un JSON ya descargado
+    python3 cazador.py --resumen             # cuántos hay, por cantón y segmento
+    python3 cazador.py --whatsapp 10         # mensajes listos para los 10 mejores
+"""
+
+import argparse
+import csv
+import json
+import os
+import re
+import sys
+import time
+import unicodedata
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATOS = os.path.join(RAIZ, "cerebro_autonomo", "datos")
+CACHE = os.path.join(DATOS, "cache")
+SALIDA = os.path.join(RAIZ, "cerebro_autonomo", "salida")
+
+PROSPECCION = os.path.join(DATOS, "prospeccion.csv")
+COLA = os.path.join(DATOS, "cola_envio.csv")
+ALAJUELA = os.path.join(DATOS, "prospeccion_alajuela.csv")
+ESTADO = os.path.join(DATOS, "cazador_estado.json")
+
+MIRRORS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+]
+
+# tag de OSM -> (segmento legible, prioridad 1-5)
+SEGMENTOS = {
+    ("amenity", "ice_cream"): ("Heladería", 5),
+    ("shop", "frozen_food"): ("Congelados", 5),
+    ("amenity", "cafe"): ("Cafetería", 4),
+    ("amenity", "juice_bar"): ("Batidos", 5),
+    ("amenity", "restaurant"): ("Restaurante", 4),
+    ("amenity", "fast_food"): ("Comida rápida", 3),
+    ("amenity", "food_court"): ("Food court", 3),
+    ("amenity", "bar"): ("Bar", 3),
+    ("amenity", "pub"): ("Bar", 3),
+    ("amenity", "biergarten"): ("Bar", 3),
+    ("tourism", "hotel"): ("Hotel", 5),
+    ("tourism", "resort"): ("Hotel", 5),
+    ("tourism", "guest_house"): ("Hospedaje", 3),
+    ("tourism", "hostel"): ("Hospedaje", 3),
+    ("tourism", "apartment"): ("Hospedaje", 2),
+    ("shop", "supermarket"): ("Supermercado", 4),
+    ("shop", "convenience"): ("Pulpería", 3),
+    ("shop", "greengrocer"): ("Verdulería", 4),
+    ("shop", "bakery"): ("Panadería", 4),
+    ("shop", "butcher"): ("Carnicería", 2),
+    ("shop", "deli"): ("Deli", 3),
+    ("shop", "beverages"): ("Bebidas", 4),
+    ("shop", "farm"): ("Finca", 3),
+}
+
+AMENITIES = "restaurant|cafe|fast_food|bar|pub|food_court|ice_cream|biergarten"
+TOURISM = "hotel|guest_house|hostel|resort|apartment"
+SHOPS = "supermarket|convenience|greengrocer|bakery|butcher|deli|beverages|frozen_food|farm"
+
+# Precios canónicos (Vercel = biblia). Base, sin IVA.
+PACK5 = 14500
+PACK5_FREC = 13500
+COMBO12 = 33800
+COMBO12_FREC = 27900
+
+# Flete por zona. Lo que no esté aquí se confirma al coordinar: no se inventa.
+FLETES = {
+    "poas": 0, "poás": 0,
+    "grecia": 2500, "naranjo": 2500, "san ramon": 2500, "san ramón": 2500,
+    "alajuela": 2500,
+    "heredia": 4500, "san jose": 4500, "san josé": 4500, "cartago": 4500,
+    "bagaces": 8500, "liberia": 9500,
+}
+
+CAMPOS = ["id", "empresa", "segmento", "zona", "contacto", "calificacion",
+          "contactado", "fecha_contacto", "canal", "resultado",
+          "telefono", "email", "web", "osm", "prioridad", "estado_ficha"]
+
+
+def log(msg):
+    print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {msg}", file=sys.stderr)
+
+
+def sin_tildes(txt):
+    txt = unicodedata.normalize("NFKD", txt or "")
+    return "".join(c for c in txt if not unicodedata.combining(c))
+
+
+def norm(txt):
+    """Clave de comparación: sin tildes, sin signos, minúsculas."""
+    return re.sub(r"[^a-z0-9]", "", sin_tildes(txt).lower())
+
+
+def telefono_limpio(tags):
+    raw = (tags.get("phone") or tags.get("contact:phone")
+           or tags.get("mobile") or tags.get("contact:mobile") or "")
+    if not raw:
+        return ""
+    digitos = re.sub(r"\D", "", raw)
+    if len(digitos) == 8:                      # 8888-7777 -> +506 8888 7777
+        return f"+506 {digitos[:4]} {digitos[4:]}"
+    if len(digitos) == 11 and digitos.startswith("506"):
+        digitos = digitos[3:]
+        return f"+506 {digitos[:4]} {digitos[4:]}"
+    return raw.strip()
+
+
+def wa_link(telefono):
+    """Enlace de WhatsApp listo para abrir el chat."""
+    d = re.sub(r"\D", "", telefono or "")
+    if len(d) == 8:
+        d = "506" + d
+    return f"https://wa.me/{d}" if len(d) >= 11 else ""
+
+
+def leer_csv(ruta):
+    if not os.path.exists(ruta):
+        return []
+    with open(ruta, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def consulta_provincia():
+    return f"""[out:json][timeout:300];
+area["ISO3166-2"="CR-A"]->.a;
+(
+  nwr["amenity"~"^({AMENITIES})$"](area.a);
+  nwr["tourism"~"^({TOURISM})$"](area.a);
+  nwr["shop"~"^({SHOPS})$"](area.a);
+);
+out tags center;"""
+
+
+def descargar(consulta, intentos=3):
+    """Pide el JSON a Overpass, probando espejos. Devuelve el dict o None."""
+    cuerpo = urllib.parse.urlencode({"data": consulta}).encode()
+    for ronda in range(intentos):
+        for espejo in MIRRORS:
+            try:
+                req = urllib.request.Request(
+                    espejo, data=cuerpo,
+                    headers={"User-Agent": "FresasCR-cazador/1.0 (contacto: fresasdecostarica@gmail.com)"})
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    datos = json.loads(r.read().decode("utf-8"))
+                log(f"Overpass respondió desde {espejo.split('/')[2]}: "
+                    f"{len(datos.get('elements', []))} elementos")
+                return datos
+            except Exception as e:                      # noqa: BLE001
+                log(f"falló {espejo.split('/')[2]}: {type(e).__name__}: {e}")
+        espera = 10 * (ronda + 1)
+        log(f"reintento en {espera}s")
+        time.sleep(espera)
+    return None
+
+
+def segmento_de(tags):
+    for (clave, valor), (nombre, prio) in SEGMENTOS.items():
+        if tags.get(clave) == valor:
+            return nombre, prio
+    return "", 0
+
+
+def normalizar(datos):
+    """Convierte elementos de OSM en fichas. Descarta lo que no sirve."""
+    fichas, descartes = [], {"sin_nombre": 0, "cerrado": 0, "sin_segmento": 0}
+    for el in datos.get("elements", []):
+        tags = el.get("tags") or {}
+        nombre = (tags.get("name") or "").strip()
+        if not nombre:
+            descartes["sin_nombre"] += 1
+            continue
+        if tags.get("disused") or tags.get("abandoned") or tags.get("was:amenity"):
+            descartes["cerrado"] += 1
+            continue
+        segmento, prio = segmento_de(tags)
+        if not segmento:
+            descartes["sin_segmento"] += 1
+            continue
+        centro = el.get("center") or {}
+        lat = el.get("lat") or centro.get("lat") or ""
+        lon = el.get("lon") or centro.get("lon") or ""
+        zona = (tags.get("addr:city") or tags.get("addr:district")
+                or tags.get("addr:town") or tags.get("addr:village") or "")
+        tel = telefono_limpio(tags)
+        mail = (tags.get("email") or tags.get("contact:email") or "").strip()
+        web = (tags.get("website") or tags.get("contact:website") or "").strip()
+        # Pulpería sin marca propia suele ser nombre genérico: baja prioridad
+        if segmento == "Pulpería" and norm(nombre) in {"pulperia", "super", "minisuper", "abastecedor"}:
+            prio = max(1, prio - 2)
+        fichas.append({
+            "empresa": nombre,
+            "segmento": segmento,
+            "zona": zona,
+            "contacto": tel or mail,
+            "telefono": tel,
+            "email": mail,
+            "web": web,
+            "osm": f"{el.get('type','node')}/{el.get('id','')}",
+            "lat": lat, "lon": lon,
+            "prioridad": prio,
+            "calificacion": "alta" if prio >= 5 else ("media" if prio >= 3 else "baja"),
+            "estado_ficha": "con_telefono" if tel else ("con_email" if mail else "sin_contacto"),
+        })
+    return fichas, descartes
+
+
+def claves_existentes():
+    """Huellas de lo ya registrado, para no duplicar ni volver a escribir."""
+    tels, correos, nombres = set(), set(), set()
+    for ruta in (PROSPECCION, COLA, ALAJUELA):
+        for f in leer_csv(ruta):
+            for campo, destino in (("telefono", tels), ("contacto", tels)):
+                d = re.sub(r"\D", "", (f.get(campo) or ""))
+                if len(d) >= 8:
+                    destino.add(d[-8:])
+            for campo in ("email", "contacto"):
+                v = (f.get(campo) or "").strip().lower()
+                if "@" in v:
+                    correos.add(v)
+            nombre = f.get("empresa") or f.get("prospecto") or ""
+            if nombre:
+                nombres.add(norm(nombre) + "|" + norm(f.get("zona") or ""))
+    return tels, correos, nombres
+
+
+def siguiente_id(fichas_previas):
+    mayor = 0
+    for f in fichas_previas:
+        m = re.match(r"CR-(\d+)", f.get("id") or "")
+        if m:
+            mayor = max(mayor, int(m.group(1)))
+    if mayor == 0:
+        for f in leer_csv(PROSPECCION):
+            m = re.match(r"CR-(\d+)", f.get("id") or "")
+            if m:
+                mayor = max(mayor, int(m.group(1)))
+    return mayor
+
+
+def ingerir(fichas, descartes):
+    previas = leer_csv(ALAJUELA)
+    tels, correos, nombres = claves_existentes()
+    nid = siguiente_id(previas)
+    nuevas, repetidas = [], 0
+    for f in fichas:
+        td = re.sub(r"\D", "", f["telefono"])
+        if td and td[-8:] in tels:
+            repetidas += 1
+            continue
+        if f["email"] and f["email"].lower() in correos:
+            repetidas += 1
+            continue
+        clave = norm(f["empresa"]) + "|" + norm(f["zona"])
+        if clave in nombres:
+            repetidas += 1
+            continue
+        nid += 1
+        f["id"] = f"CR-{nid:04d}"
+        f["contactado"] = "no"
+        f["fecha_contacto"] = ""
+        f["canal"] = ""
+        f["resultado"] = ""
+        nuevas.append(f)
+        nombres.add(clave)
+        if td:
+            tels.add(td[-8:])
+        if f["email"]:
+            correos.add(f["email"].lower())
+
+    os.makedirs(DATOS, exist_ok=True)
+    todas = previas + nuevas
+    with open(ALAJUELA, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=CAMPOS, extrasaction="ignore")
+        w.writeheader()
+        for f in todas:
+            w.writerow(f)
+
+    con_tel = sum(1 for f in todas if (f.get("telefono") or "").strip())
+    estado = {
+        "actualizado": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "fuente": "OpenStreetMap / Overpass (ODbL)",
+        "total_fichas": len(todas),
+        "nuevas_esta_corrida": len(nuevas),
+        "repetidas_descartadas": repetidas,
+        "con_telefono": con_tel,
+        "sin_contacto": sum(1 for f in todas if f.get("estado_ficha") == "sin_contacto"),
+        "descartes": descartes,
+        "meta": 1000,
+    }
+    os.makedirs(DATOS, exist_ok=True)
+    with open(ESTADO, "w", encoding="utf-8") as fh:
+        json.dump(estado, fh, ensure_ascii=False, indent=2)
+
+    log(f"ingeridas {len(nuevas)} fichas nuevas · {repetidas} repetidas descartadas · "
+        f"total {len(todas)} · con teléfono {con_tel}")
+    return estado
+
+
+def resumen():
+    fichas = leer_csv(ALAJUELA)
+    if not fichas:
+        print("Sin fichas todavía. Corré: python3 cazador.py --osm")
+        return
+    from collections import Counter
+    print(f"Total de fichas: {len(fichas)}")
+    con_tel = sum(1 for f in fichas if (f.get("telefono") or "").strip())
+    print(f"Con teléfono    : {con_tel}")
+    print(f"Sin contacto    : {sum(1 for f in fichas if f.get('estado_ficha')=='sin_contacto')}")
+    meta = 1000
+    print(f"Meta            : {meta} · faltan {max(0, meta-len(fichas))}")
+    print("\nPor segmento:")
+    for seg, n in Counter(f["segmento"] for f in fichas).most_common():
+        print(f"  {seg:16} {n}")
+    print("\nPor zona (top 15):")
+    for zona, n in Counter((f.get("zona") or "sin zona") for f in fichas).most_common(15):
+        print(f"  {zona:22} {n}")
+
+
+def mensaje_whatsapp(ficha):
+    zona = (ficha.get("zona") or "").strip()
+    flete = FLETES.get(norm(zona).replace(" ", ""), None)
+    if flete is None:
+        entrega = "el flete de tu zona lo confirmo al coordinar"
+    elif flete == 0:
+        entrega = "en tu zona la entrega va sin costo"
+    else:
+        entrega = f"el flete a {zona} es ₡{flete:,}".replace(",", ".")
+
+    diez_kg = f"{PACK5 * 2:,}".replace(",", ".")
+    frecuente = f"{PACK5_FREC * 2:,}".replace(",", ".")
+    return (
+        f"Hola, ¿hablo con {ficha['empresa']}?\n\n"
+        "Le escribo de Fresas de Costa Rica, productor de fresa en Poás. "
+        "Vendemos fresa congelada por volumen: desde 10 kg (dos packs de 5 kg) "
+        f"a ₡{diez_kg}, o ₡{frecuente} si la compra es recurrente.\n\n"
+        f"Sobre la entrega: {entrega}. Pago 50% de anticipo por SINPE Móvil y "
+        "50% contra entrega, con factura electrónica.\n\n"
+        "¿Le interesa que le mande el detalle por volumen?\n\n"
+        "Fresas de Costa Rica · WhatsApp +506 6065 1612"
+    )
+
+
+def generar_whatsapp(cantidad, solo_con_telefono=True):
+    fichas = leer_csv(ALAJUELA)
+    if not fichas:
+        print("Sin fichas. Corré primero: python3 cazador.py --osm")
+        return []
+    candidatas = [f for f in fichas if f.get("contactado") == "no"]
+    if solo_con_telefono:
+        candidatas = [f for f in candidatas if (f.get("telefono") or "").strip()]
+    candidatas.sort(key=lambda f: (-int(f.get("prioridad") or 0), f.get("zona") or ""))
+    elegidas = candidatas[:cantidad]
+    os.makedirs(SALIDA, exist_ok=True)
+    ruta = os.path.join(SALIDA, "whatsapp_alajuela.md")
+    with open(ruta, "w", encoding="utf-8") as fh:
+        fh.write(f"# Mensajes de WhatsApp · Alajuela · {datetime.now().strftime('%d-%m-%Y')}\n\n")
+        for f in elegidas:
+            fh.write(f"## {f['empresa']} · {f['segmento']} · {f.get('zona') or 'sin zona'}\n")
+            enlace = wa_link(f["telefono"])
+            extra = f" · [abrir chat]({enlace})" if enlace else ""
+            fh.write(f"**{f['telefono']}** · prioridad {f['prioridad']}{extra}\n\n")
+            fh.write("```\n" + mensaje_whatsapp(f) + "\n```\n\n")
+    log(f"{len(elegidas)} mensajes escritos en {os.path.relpath(ruta, RAIZ)}")
+    return elegidas
+
+
+def main():
+    p = argparse.ArgumentParser(description="Cazador de clientes B2B en Alajuela")
+    p.add_argument("--osm", action="store_true", help="descargar de Overpass e ingerir")
+    p.add_argument("--desde-json", metavar="RUTA", help="ingerir un JSON ya descargado")
+    p.add_argument("--resumen", action="store_true", help="estadísticas de lo acumulado")
+    p.add_argument("--whatsapp", type=int, metavar="N", help="generar N mensajes de WhatsApp")
+    a = p.parse_args()
+
+    if a.osm:
+        datos = descargar(consulta_provincia())
+        if not datos:
+            log("No se pudo descargar. Se conserva lo que ya estaba.")
+            return 1
+        os.makedirs(CACHE, exist_ok=True)
+        with open(os.path.join(CACHE, "osm_alajuela.json"), "w", encoding="utf-8") as fh:
+            json.dump(datos, fh)
+        fichas, descartes = normalizar(datos)
+        ingerir(fichas, descartes)
+    if a.desde_json:
+        with open(a.desde_json, encoding="utf-8") as fh:
+            datos = json.load(fh)
+        fichas, descartes = normalizar(datos)
+        ingerir(fichas, descartes)
+    if a.resumen or not any([a.osm, a.desde_json, a.whatsapp]):
+        resumen()
+    if a.whatsapp:
+        generar_whatsapp(a.whatsapp)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
