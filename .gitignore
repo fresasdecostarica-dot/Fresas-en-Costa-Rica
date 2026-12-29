@@ -1,0 +1,10 @@
+# Secretos y estado del cerebro autónomo — nunca versionar
+cerebro_autonomo/.env
+cerebro_autonomo/datos/.autorizado
+cerebro_autonomo/registro.log
+cerebro_autonomo/cron.log
+
+# Artefactos generados
+cerebro_autonomo/salida/
+cerebro_autonomo/informes/
+PAQUETE_COMPLETO_FRESAS_*.zip
