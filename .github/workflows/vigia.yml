@@ -1,0 +1,86 @@
+name: Vigía del sitio
+
+# Corre solo, todos los días, sin que nadie lo abra.
+on:
+  schedule:
+    - cron: "0 13 * * *"   # 13:00 UTC = 07:00 en Costa Rica
+  workflow_dispatch: {}
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Revisar el sitio publicado
+        id: check
+        run: |
+          set -e
+          BASE="https://fresasdecostarica-dot.github.io/Fresas-en-Costa-Rica"
+          FALLOS=""
+
+          # 1) El sitio responde
+          CODIGO=$(curl -s -o /dev/null -w "%{http_code}" "$BASE/" || echo "000")
+          echo "portada: HTTP $CODIGO"
+          [ "$CODIGO" = "200" ] || FALLOS="$FALLOS\n- La portada no responde (HTTP $CODIGO)"
+
+          # 2) Las páginas con precio muestran el precio vigente
+          for P in herramientas/costeo/ herramientas/solicitud/; do
+            HTML=$(curl -s "$BASE/$P" || true)
+            echo "$HTML" | grep -q "14.500" || FALLOS="$FALLOS\n- $P no muestra ₡14.500"
+            echo "$HTML" | grep -q "13.500" || FALLOS="$FALLOS\n- $P no muestra ₡13.500"
+            echo "$HTML" | grep -q "13.000" && FALLOS="$FALLOS\n- $P volvió al precio viejo ₡13.000"
+            echo "$HTML" | grep -q "11.000" && FALLOS="$FALLOS\n- $P volvió al precio viejo ₡11.000"
+          done
+
+          # 3) El sitemap sigue declarando 15 URL
+          N=$(curl -s "$BASE/sitemap.xml" | grep -c "<loc>" || echo 0)
+          echo "sitemap: $N URL"
+          [ "$N" -eq 15 ] || FALLOS="$FALLOS\n- El sitemap declara $N URL (se esperaban 15)"
+
+          # 4) Los 13 enlaces de herramientas existen
+          for T in planificador costeo solicitud escalar-receta-fresas merma-rendimiento-fresa comparar-precio-fresa calcular-fresa-evento porcentaje-fresa-receta etiquetas-lote-fresa inventario-fresa-congelada plan-preparacion-fresa registro-temperatura-fresa nutricion-receta-fresa; do
+            C=$(curl -s -o /dev/null -w "%{http_code}" "$BASE/herramientas/$T/" || echo 000)
+            [ "$C" = "200" ] || FALLOS="$FALLOS\n- /herramientas/$T/ responde $C"
+          done
+
+          if [ -n "$FALLOS" ]; then
+            printf "FALLOS<<EOF\n%b\nEOF\n" "$FALLOS" >> "$GITHUB_OUTPUT"
+            echo "estado=fallo" >> "$GITHUB_OUTPUT"
+          else
+            echo "estado=ok" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Abrir incidencia si algo se rompió
+        if: steps.check.outputs.estado == 'fallo'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fallos = `${{ steps.check.outputs.FALLOS }}`;
+            const titulo = `Vigía: el sitio tiene un problema (${new Date().toISOString().slice(0,10)})`;
+            const abiertas = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'vigia'
+            });
+            const cuerpo = `Revisión automática del sitio publicada en GitHub Pages.\n\n${fallos}\n\n` +
+              `Referencia: precio canónico ₡14.500 estándar / ₡13.500 cliente frecuente (ADR-002).\n` +
+              `Si el cambio de precio fue intencional, cerrar esta incidencia y actualizar el vigía.`;
+            if (abiertas.data.length > 0) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: abiertas.data[0].number, body: cuerpo
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo,
+                title: titulo, body: cuerpo, labels: ['vigia']
+              });
+            }
+            core.setFailed('El vigía encontró problemas en el sitio.');
+
+      - name: Dejar constancia
+        if: steps.check.outputs.estado == 'ok'
+        run: echo "Sitio correcto: precios vigentes, 15 URL en sitemap y 13 herramientas respondiendo."
