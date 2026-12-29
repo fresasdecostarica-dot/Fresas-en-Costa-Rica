@@ -1,0 +1,66 @@
+{
+  "correos_enviados": {
+    "valor": "0/21",
+    "ok": false,
+    "meta": "enviar los borradores de la cola B2B",
+    "meta_descripcion": 15,
+    "primera_medicion": "2026-12-29",
+    "ultima_medicion": "2026-12-29"
+  },
+  "prospectos_contactados": {
+    "valor": "0/22",
+    "ok": false,
+    "meta": "contactar al menos el primer bloque de prospección",
+    "meta_descripcion": 15,
+    "primera_medicion": "2026-12-29",
+    "ultima_medicion": "2026-12-29"
+  },
+  "seguimiento_con_filas": {
+    "valor": "0",
+    "ok": false,
+    "meta": "registrar cada consulta que entra",
+    "meta_descripcion": 15,
+    "primera_medicion": "2026-12-29",
+    "ultima_medicion": "2026-12-29"
+  },
+  "fotos_de_producto": {
+    "valor": "0 de 30 imágenes",
+    "ok": false,
+    "meta": "mostrar producto real, no solo el logo",
+    "meta_descripcion": 15,
+    "primera_medicion": "2026-12-29",
+    "ultima_medicion": "2026-12-29"
+  },
+  "precio_en_portada": {
+    "valor": "no",
+    "ok": false,
+    "meta": "publicar el precio aprobado de congelada",
+    "meta_descripcion": 15,
+    "primera_medicion": "2026-12-29",
+    "ultima_medicion": "2026-12-29"
+  },
+  "prueba_social": {
+    "valor": "0",
+    "ok": false,
+    "meta": "tres frases de clientes reales",
+    "meta_descripcion": 15,
+    "primera_medicion": "2026-12-29",
+    "ultima_medicion": "2026-12-29"
+  },
+  "schema_de_producto": {
+    "valor": "no",
+    "ok": false,
+    "meta": "marcar producto y oferta para resultados enriquecidos",
+    "meta_descripcion": 15,
+    "primera_medicion": "2026-12-29",
+    "ultima_medicion": "2026-12-29"
+  },
+  "medicion": {
+    "valor": "no",
+    "ok": false,
+    "meta": "saber si el problema es tráfico o conversión",
+    "meta_descripcion": 15,
+    "primera_medicion": "2026-12-29",
+    "ultima_medicion": "2026-12-29"
+  }
+}
