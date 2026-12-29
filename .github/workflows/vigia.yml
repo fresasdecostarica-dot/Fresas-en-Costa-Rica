@@ -75,21 +75,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           FALLOS: ${{ steps.check.outputs.FALLOS }}
         run: |
+          BODY=$(printf "Revision automatica del sitio publicado en GitHub Pages.\n\n%s\n\nReferencia: precio canonico 14.500 estandar / 13.500 cliente frecuente (ADR-002)." "$FALLOS")
           NUM=$(gh issue list --state open --search "Vigia in:title" --json number --jq '.[0].number' 2>/dev/null || true)
           if [ -n "$NUM" ] && [ "$NUM" != "null" ]; then
-            gh issue comment "$NUM" --body "Nueva revision automatica con fallos:
-
-$FALLOS"
+            gh issue comment "$NUM" --body "$BODY"
           else
-            gh issue create --title "Vigia: el sitio tiene un problema" --body "Revision automatica del sitio publicado en GitHub Pages.
-
-$FALLOS
-
-Referencia: precio canonico 14.500 estandar / 13.500 cliente frecuente (ADR-002)." || true
+            gh issue create --title "Vigia: el sitio tiene un problema" --body "$BODY" || true
           fi
           echo "::error::El vigia encontro problemas en el sitio."
           exit 1
 
       - name: Dejar constancia
         if: steps.check.outputs.estado == 'ok'
-        run: echo "Sitio correcto: precios vigentes, 15 URL en el sitemap y las 13 herramientas responden."
+        run: |
+          echo "Sitio correcto: precios vigentes, 15 URL en el sitemap y las 13 herramientas responden."
