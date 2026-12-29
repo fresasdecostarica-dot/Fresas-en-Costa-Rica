@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-29T20:27:15+00:00",
+  "actualizado": "2026-12-29T20:30:36+00:00",
   "fuente": "OpenStreetMap / Overpass (ODbL)",
-  "total_fichas": 2760,
-  "nuevas_esta_corrida": 9,
-  "repetidas_descartadas": 1,
-  "con_telefono": 212,
+  "total_fichas": 7413,
+  "nuevas_esta_corrida": 4662,
+  "repetidas_descartadas": 844,
+  "con_telefono": 4777,
   "sin_contacto": 2544,
   "descartes": {
     "fuente": "overture",
-    "sin_segmento": 26
+    "sin_segmento": 16240
   },
   "meta": 1000
 }

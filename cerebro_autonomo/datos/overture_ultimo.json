@@ -3,5 +3,9 @@
   "via": "s3",
   "filas": 73832,
   "release": "2026-12-16.0",
-  "cuando": "2026-12-29T20:26:52+00:00"
+  "cuando": "2026-12-29T20:30:10+00:00",
+  "limite_anillos": 1,
+  "limite_puntos": 4591,
+  "limite_segmentos": 159,
+  "alajuela_centro_dentro": true
 }
