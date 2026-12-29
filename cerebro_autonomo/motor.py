@@ -181,9 +181,11 @@ def plan():
     acciones = []
 
     if pend:
+        lote = min(5, len(pend))
+        sustantivo = "correo" if lote == 1 else "correos"
         acciones.append((
-            f"Enviar {min(5, len(pend))} correos de la cola B2B ({len(pend)} pendientes)",
-            f"python3 {os.path.relpath(__file__, SITIO)} emails --enviar 5",
+            f"Enviar {lote} {sustantivo} de la cola B2B ({len(pend)} pendiente{'s' if len(pend) != 1 else ''})",
+            f"python3 {os.path.relpath(__file__, SITIO)} emails --enviar {lote}",
         ))
     sin_tocar = [p for p in pros if p.get("contactado") != "si"]
     if sin_tocar:
