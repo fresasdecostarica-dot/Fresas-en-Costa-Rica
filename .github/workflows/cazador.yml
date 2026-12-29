@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
+    inputs:
+      reconstruir:
+        description: "Borrar la lista y rehacerla desde cero"
+        type: boolean
+        default: false
 
 concurrency:
   group: cazador
@@ -28,7 +33,7 @@ jobs:
         run: pip install --quiet duckdb
 
       - name: Descargar negocios de Alajuela (OpenStreetMap) y actualizar la lista
-        run: python3 cerebro_autonomo/cazador.py --osm
+        run: python3 cerebro_autonomo/cazador.py --osm ${{ inputs.reconstruir && '--reconstruir' || '' }}
 
       - name: Sumar lugares de Overture Maps (abierto, con telefonos y correos)
         run: python3 cerebro_autonomo/cazador.py --overture
