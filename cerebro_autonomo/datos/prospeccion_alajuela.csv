@@ -1257,7 +1257,7 @@ CR-1282,Pavo Real,Restaurante,,,media,no,,,,,,,way/392853656,4,sin_contacto
 CR-1283,Roosters,Comida rápida,,,media,no,,,,,,,way/392853658,3,sin_contacto
 CR-1284,Taco Taco,Comida rápida,Alajuela,,media,no,,,,,,,way/392853659,3,sin_contacto
 CR-1285,La Central,Bar,Alajuela,,media,no,,,,,,,way/392955616,3,sin_contacto
-CR-1286,Cala,Hotel,Alajuela,+506 2441 3219,alta,no,,,,+506 2441 3219,,,way/392955620,5,con_telefono
+CR-1286,Cala,Hotel,Alajuela,+506 2441 3219,alta,no,,whatsapp,en_cola_2026-12-29,+506 2441 3219,,,way/392955620,5,con_telefono
 CR-1287,Dunkin',Comida rápida,Alajuela,,media,no,,,,,,,way/392959773,3,sin_contacto
 CR-1288,Restaurante Maquenque Ecolodge,Restaurante,,,media,no,,,,,,,way/392963733,4,sin_contacto
 CR-1289,Bar Garaje 69,Bar,Alajuela,,media,no,,,,,,,way/393679884,3,sin_contacto
@@ -2355,7 +2355,7 @@ CR-2380,Domino's,Comida rápida,San José,,media,no,,,,,,https://dominos.cr/,way
 CR-2381,Celeste Rainforest Cafe,Restaurante,Bijagua,+506 6117 8698,media,no,,,,+506 6117 8698,,Fundaca,way/1212821252,4,con_telefono
 CR-2382,Rancho Ahumaditos,Restaurante,,,media,no,,,,,,,way/1214219462,4,sin_contacto
 CR-2383,German's Bar,Bar,,,media,no,,,,,,,way/1214418780,3,sin_contacto
-CR-2384,Hilton Garden Inn,Hotel,Alajuela,+506 4052 2300,alta,no,,,,+506 4052 2300,,https://www.hilton.com/en/hotels/sjoacgi-hilton-garden-inn-san-jose-airport-city-mall/,way/1216163436,5,con_telefono
+CR-2384,Hilton Garden Inn,Hotel,Alajuela,+506 4052 2300,alta,no,,whatsapp,en_cola_2026-12-29,+506 4052 2300,,https://www.hilton.com/en/hotels/sjoacgi-hilton-garden-inn-san-jose-airport-city-mall/,way/1216163436,5,con_telefono
 CR-2385,Mini Súper y Panadería D'Gout,Pulpería,,,media,no,,,,,,,way/1216165207,3,sin_contacto
 CR-2386,La Casa del Pastelillo,Restaurante,,,media,no,,,,,,,way/1217446294,4,sin_contacto
 CR-2387,Angelato,Heladería,,,alta,no,,,,,,,way/1217446295,5,sin_contacto
@@ -3964,7 +3964,7 @@ CR-3989,Mini super El cruce,Pulpería,Sarchí,+50661298243,media,no,,,,+50661298
 CR-3990,Villas Cipreses,Restaurante,,+50687951987,media,no,,,,+50687951987,,http://villacipreses.placeweb.site,overture,4,con_telefono
 CR-3991,Costa Rica Retreat,Hospedaje,,+50685492936,media,no,,,,+50685492936,,https://CostaRica-Retreat.com,overture,3,con_telefono
 CR-3992,Bar y Rest. Las Hortensias,Bar,San Isidro,+50662933950,media,no,,,,+50662933950,,,overture,3,con_telefono
-CR-3993,Finca Vibran Bed & Breakfast,Hotel,Alajuela,+50624944706,alta,no,,,,+50624944706,info@fincavibran.com,http://www.fincavibran.com/,overture,5,con_telefono
+CR-3993,Finca Vibran Bed & Breakfast,Hotel,Alajuela,+50624944706,alta,no,,whatsapp,en_cola_2026-12-29,+50624944706,info@fincavibran.com,http://www.fincavibran.com/,overture,5,con_telefono
 CR-3994,Finca Sircof,Cafetería,San Roque,+50688613532,media,no,,,,+50688613532,sircof2013@hotmail.com,https://linktr.ee/cafe_sircof,overture,4,con_telefono
 CR-3995,El Cañalito,Bar,San Isidro,+50624950896,media,no,,,,+50624950896,canalitobar@gmail.com,,overture,3,con_telefono
 CR-3996,Minisuper El Fruto,Pulpería,San Jose,+50686927878,media,no,,,,+50686927878,elfrutoajk@gmail.com,,overture,3,con_telefono
@@ -3985,7 +3985,7 @@ CR-4010,Productos Zacatera,Bebidas,San Juan,+50671130436,media,no,,,,+5067113043
 CR-4011,The Bakehouse,Panadería,Jesus,+50664566396,media,no,,,,+50664566396,info@bakehousecr.com,,overture,4,con_telefono
 CR-4012,Super La Amistad,Pulpería,San Juan,+50660727811,media,no,,,,+50660727811,,,overture,3,con_telefono
 CR-4013,Hotel & Spa  Escondite de la Montaña,Hotel,Sabana Redonda,+50661180003,alta,no,,,,+50661180003,elescondite.mon@gmail.com,https://www.elesconditedelamontana.com/,overture,5,con_telefono
-CR-4014,Chalet Calle del Tigre,Hotel,Alajuela,+50672314416,alta,no,,,,+50672314416,chaletcalledeltigre@gmail.com,https://chaletcalledeltigre.com,overture,5,con_telefono
+CR-4014,Chalet Calle del Tigre,Hotel,Alajuela,+50672314416,alta,no,,whatsapp,en_cola_2026-12-29,+50672314416,chaletcalledeltigre@gmail.com,https://chaletcalledeltigre.com,overture,5,con_telefono
 CR-4015,Comidas CHITO,Restaurante,San Pedro,+50661594687,media,no,,,,+50661594687,,,overture,4,con_telefono
 CR-4016,Restaurante La Hilda,Restaurante,Sabana Redonda,+50640811834,media,no,,,,+50640811834,mvargas@dokaestate.com,,overture,4,con_telefono
 CR-4017,Doka La casita del Café,Restaurante,Sabana Redonda,+50661818424,media,no,,,,+50661818424,,,overture,4,con_telefono
@@ -5214,7 +5214,7 @@ CR-5239,Panadería La Esperanza • El Coyol,Panadería,San Jose,+50686690664,me
 CR-5240,Soda El Coyol,Restaurante,San Jose,+50688762464,media,no,,,,+50688762464,,,overture,4,con_telefono
 CR-5241,Bahía Urbana Restaurant,Restaurante,San Jose,+50683546894,media,no,,,,+50683546894,,,overture,4,con_telefono
 CR-5242,Orchid Tree,Hospedaje,Atenas,+50683036234,media,no,,,,+50683036234,orchidtreecr@gmail.com,,overture,3,con_telefono
-CR-5243,Heladería  Enjoy Pasión por los Dulces,Heladería,Alajuela,+50662382778,alta,no,,,,+50662382778,trajebry@hotmail.com,,overture,5,con_telefono
+CR-5243,Heladería  Enjoy Pasión por los Dulces,Heladería,Alajuela,+50662382778,alta,no,,whatsapp,en_cola_2026-12-29,+50662382778,trajebry@hotmail.com,,overture,5,con_telefono
 CR-5244,Panadería El Llano,Panadería,Coyol,+50683225749,media,no,,,,+50683225749,,,overture,4,con_telefono
 CR-5245,Carnicería San Pablo,Carnicería,Coyol,+50624342818,baja,no,,,,+50624342818,,,overture,2,con_telefono
 CR-5246,Bar restaurante villacocos,Restaurante,Coyol,+50671002728,media,no,,,,+50671002728,,,overture,4,con_telefono
@@ -5262,7 +5262,7 @@ CR-5287,Pizza a la Leña Cacao,Restaurante,Tambor,+50624336642,media,no,,,,+5062
 CR-5288,Pastelería y Repostería NATY,Pulpería,Carrillos,+50686060486,media,no,,,,+50686060486,reposterianaty@gmail.com,,overture,3,con_telefono
 CR-5289,Esco Especias y Granos,Pulpería,Santa Ana,+50663684195,media,no,,,,+50663684195,escopedidos506@gmail.com,https://www.tiktok.com/@esconvenientecr,overture,3,con_telefono
 CR-5290,Bar la Fortuna,Bar,Tambor,+50660062456,media,no,,,,+50660062456,bamcastro6031@gmail.com,,overture,3,con_telefono
-CR-5291,"Airbnb La Fortuna, San Carlos",Hotel,Alajuela,+50672794722,alta,no,,,,+50672794722,sbarquero26@hotmail.com,,overture,5,con_telefono
+CR-5291,"Airbnb La Fortuna, San Carlos",Hotel,Alajuela,+50672794722,alta,no,,whatsapp,en_cola_2026-12-29,+50672794722,sbarquero26@hotmail.com,,overture,5,con_telefono
 CR-5292,Chicharronera el Cacao,Restaurante,Tambor,+50624337331,media,no,,,,+50624337331,chicharroneraelcacao@gmail.com,https://sites.google.com/view/chicharroneraelcacao/www-chicharroneraelcacao-com,overture,4,con_telefono
 CR-5293,Chicharronera las Delicias,Deli,Tambor,+50661120948,media,no,,,,+50661120948,ale1420cruz@hotmail.com,https://fb.me/1YeOWv0UJWV0t4U,overture,3,con_telefono
 CR-5294,Delipizza,Restaurante,Carrillos,+50664103251,media,no,,,,+50664103251,,,overture,4,con_telefono
@@ -5374,14 +5374,14 @@ CR-5399,Restaurante Rocoto Grill,Restaurante,Alajuela,michitasgrill@gmail.com,me
 CR-5400,Bloom Café and Bistro,Cafetería,Alajuela,+50662356414,media,no,,,,+50662356414,leviruizreal@gmail.com,,overture,4,con_telefono
 CR-5401,Sunflower cafetería orgánica,Cafetería,Alajuela,+50670725128,media,no,,,,+50670725128,duartearias@yahoo.com,,overture,4,con_telefono
 CR-5402,Katú,Restaurante,Alajuela,+50640333790,media,no,,,,+50640333790,,,overture,4,con_telefono
-CR-5403,Hotel 1915,Hotel,Alajuela,+50624410495,alta,no,,,,+50624410495,info@1915hotel.com,http://www.1915hotel.com/,overture,5,con_telefono
-CR-5404,Charly's Place,Hotel,Alajuela,+50624406853,alta,no,,,,+50624406853,,http://www.charlysplacehotel.com/index.html,overture,5,con_telefono
-CR-5405,Hotel Los Volcanes,Hotel,Alajuela,+50624410525,alta,no,,,,+50624410525,losvolcanes@racsa.co.cr,http://www.hotellosvolcanes.com/,overture,5,con_telefono
+CR-5403,Hotel 1915,Hotel,Alajuela,+50624410495,alta,no,,whatsapp,en_cola_2026-12-29,+50624410495,info@1915hotel.com,http://www.1915hotel.com/,overture,5,con_telefono
+CR-5404,Charly's Place,Hotel,Alajuela,+50624406853,alta,no,,whatsapp,en_cola_2026-12-29,+50624406853,,http://www.charlysplacehotel.com/index.html,overture,5,con_telefono
+CR-5405,Hotel Los Volcanes,Hotel,Alajuela,+50624410525,alta,no,,whatsapp,en_cola_2026-12-29,+50624410525,losvolcanes@racsa.co.cr,http://www.hotellosvolcanes.com/,overture,5,con_telefono
 CR-5406,Pizza Oviz,Restaurante,Alajuela,+50624414328,media,no,,,,+50624414328,,,overture,4,con_telefono
 CR-5407,Café Santamaría,Cafetería,Alajuela,+50663459077,media,no,,,,+50663459077,crojasmorera@hotmail.com,,overture,4,con_telefono
 CR-5408,Monteleone Restaurante,Restaurante,Alajuela,+50660299095,media,no,,,,+50660299095,monteleonecostarica@gmail.com,http://www.monteleonecr.com/,overture,4,con_telefono
-CR-5409,Hotel Cortez Azul,Hotel,Alajuela,+50624436145,alta,no,,,,+50624436145,hotelcortezazulcr@gmail.com,,overture,5,con_telefono
-CR-5410,Hotel Pacandé,Hotel,Alajuela,+50662629160,alta,no,,,,+50662629160,info@hotelpacande.com,http://www.hotelpacande.com/,overture,5,con_telefono
+CR-5409,Hotel Cortez Azul,Hotel,Alajuela,+50624436145,alta,no,,whatsapp,en_cola_2026-12-29,+50624436145,hotelcortezazulcr@gmail.com,,overture,5,con_telefono
+CR-5410,Hotel Pacandé,Hotel,Alajuela,+50662629160,alta,no,,whatsapp,en_cola_2026-12-29,+50662629160,info@hotelpacande.com,http://www.hotelpacande.com/,overture,5,con_telefono
 CR-5411,Hostel Trotamundos,Hospedaje,Alajuela,+51921278359,media,no,,,,+51921278359,,,overture,3,telefono_dudoso
 CR-5412,Comida Artesanal Kúrcuma,Restaurante,Alajuela,+50640802300,media,no,,,,+50640802300,kurcumaartesanalfood@gmail.com,https://linktr.ee/KURCUMACR,overture,4,con_telefono
 CR-5413,El Resbalón,Bar,Alajuela,+50663619777,media,no,,,,+50663619777,,,overture,3,con_telefono
@@ -5389,7 +5389,7 @@ CR-5414,Minisuper El Periquito,Pulpería,Alajuela,+50688278927,media,no,,,,+5068
 CR-5415,Soda Comidas Tradicionales,Restaurante,Alajuela,+50660260287,media,no,,,,+50660260287,,,overture,4,con_telefono
 CR-5416,La Antojería Tica,Restaurante,Alajuela,+50624304859,media,no,,,,+50624304859,antojeriatica@gmail.com,https://antojeria-tica.ola.click/,overture,4,con_telefono
 CR-5417,Los cubanitos,Restaurante,Alajuela,+50662435219,media,no,,,,+50662435219,lopezwilliams23ma@gmail.com,https://maps.app.goo.gl/d6SigRpejR4gQjrA8,overture,4,con_telefono
-CR-5418,DG loft 7,Hotel,Alajuela,+50688895850,alta,no,,,,+50688895850,rocimum@gmail.com,,overture,5,con_telefono
+CR-5418,DG loft 7,Hotel,Alajuela,+50688895850,alta,no,,whatsapp,en_cola_2026-12-29,+50688895850,rocimum@gmail.com,,overture,5,con_telefono
 CR-5419,Palermo Pizza Alajuela,Restaurante,Alajuela,+50672773515,media,no,,,,+50672773515,,,overture,4,con_telefono
 CR-5420,Bar y Restaurante Chicharronera,Bar,Alajuela,+50624411372,media,no,,,,+50624411372,,,overture,3,con_telefono
 CR-5421,Mayday Restaurante Hotel Mirador,Restaurante,Alajuela,+50660053664,media,no,,,,+50660053664,maydayrestaurantealajuela@gmail.com,,overture,4,con_telefono
@@ -5458,7 +5458,7 @@ CR-5483,Macrobiotica Salud Total,Pulpería,Alajuela,+50624312518,media,no,,,,+50
 CR-5484,Pollos La Parada,Restaurante,Alajuela,+50671363176,media,no,,,,+50671363176,,,overture,4,con_telefono
 CR-5485,Don Cangrejo,Restaurante,Alajuela,+50660279259,media,no,,,,+50660279259,,,overture,4,con_telefono
 CR-5486,La Guarida,Pulpería,Alajuela,+50670641807,media,no,,,,+50670641807,,,overture,3,con_telefono
-CR-5487,Hotel El Encuentro,Hotel,Alajuela,+50624303201,alta,no,,,,+50624303201,,,overture,5,con_telefono
+CR-5487,Hotel El Encuentro,Hotel,Alajuela,+50624303201,alta,no,,whatsapp,en_cola_2026-12-29,+50624303201,,,overture,5,con_telefono
 CR-5488,Panaderia Deli,Panadería,Alajuela,+50640819613,media,no,,,,+50640819613,jegsish1968@gmail.com,,overture,4,con_telefono
 CR-5489,Mango Shake,Batidos,Alajuela,+50661860350,alta,no,,,,+50661860350,mangoshakealajuela@gmail.com,,overture,5,con_telefono
 CR-5490,Restaurante Chino Macao,Restaurante,Alajuela,+50624402012,media,no,,,,+50624402012,,,overture,4,con_telefono
@@ -5493,13 +5493,13 @@ CR-5518,Sala de Belleza y Barbería Jenny R.A,Bar,Alajuela,+50660996064,media,no
 CR-5519,El Fogón Comida Criolla,Restaurante,Alajuela,+50624702289,media,no,,,,+50624702289,elfogonc.c@hotmail.com,,overture,4,con_telefono
 CR-5520,La Monchona,Restaurante,Alajuela,+50661906161,media,no,,,,+50661906161,costaricalamonchona@gmail.com,,overture,4,con_telefono
 CR-5521,Fresh 2 Go,Pulpería,Alajuela,+50670088154,media,no,,,,+50670088154,fresh2gocr@icloud.com,,overture,3,con_telefono
-CR-5522,HostXpertz,Hotel,Alajuela,+50673003393,alta,no,,,,+50673003393,ventas@centaurosolutions.com,https://www.hostxpertz.com/,overture,5,con_telefono
+CR-5522,HostXpertz,Hotel,Alajuela,+50673003393,alta,no,,whatsapp,en_cola_2026-12-29,+50673003393,ventas@centaurosolutions.com,https://www.hostxpertz.com/,overture,5,con_telefono
 CR-5523,La Monchería Embutidos y Carnes Ahumadas,Bebidas,Alajuela,+50686924171,media,no,,,,+50686924171,lamoncheriaalajuela@gmail.com,https://lamoncheriaalajuela.com/,overture,4,con_telefono
 CR-5524,Calle 21,Restaurante,Alajuela,+50689514324,media,no,,,,+50689514324,facturas.calle21@gmail.com,https://wa.me/p/6771715432867863/50689514324,overture,4,con_telefono
 CR-5525,Juan Pastelillos,Restaurante,Alajuela,+50661708772,media,no,,,,+50661708772,,,overture,4,con_telefono
 CR-5526,Restaurante Tipico El Fogoncito,Restaurante,Alajuela,+50686350220,media,no,,,,+50686350220,,https://linktr.ee/Tipicofogoncito,overture,4,con_telefono
 CR-5527,Vitos Premiun Special,Bebidas,Alajuela,+50640002555,media,no,,,,+50640002555,info@concentradosapm.com,https://www.concentradosapm.com/perros,overture,4,con_telefono
-CR-5528,Heladería MAMÁ NELLY,Heladería,Alajuela,+50688748239,alta,no,,,,+50688748239,,,overture,5,con_telefono
+CR-5528,Heladería MAMÁ NELLY,Heladería,Alajuela,+50688748239,alta,no,,whatsapp,en_cola_2026-12-29,+50688748239,,,overture,5,con_telefono
 CR-5529,Charlie's Bar y Restaurante,Bar,Alajuela,+50663229499,media,no,,,,+50663229499,,,overture,3,con_telefono
 CR-5530,BarberLife,Bar,San Antonio,+50671143860,media,no,,,,+50671143860,barberlifecr@gmail.com,,overture,3,con_telefono
 CR-5531,Jale Burgers,Restaurante,San Antonio,+50670654976,media,no,,,,+50670654976,jaleburgers@gmail.com,,overture,4,con_telefono
@@ -5918,7 +5918,7 @@ CR-5943,Restaurante Casa Dizio,Restaurante,Upala,+50624703232,media,no,,,,+50624
 CR-5944,CINDEA Upala,Bar,Upala,+50624700305,media,no,,,,+50624700305,,,overture,3,con_telefono
 CR-5945,Bar Los Caballitos,Bar,Upala,+50671251839,media,no,,,,+50671251839,leonelbroun@gmail.com,,overture,3,con_telefono
 CR-5946,Terra Viva,Restaurante,Delicias,+50686332112,media,no,,,,+50686332112,terraviva12823@gmail.com,https://goo.gl/maps/KCQF3Ae6FnLsFzANA,overture,4,con_telefono
-CR-5947,Heladeria Fruttihelados,Heladería,Alajuela,+50624313952,alta,no,,,,+50624313952,,,overture,5,con_telefono
+CR-5947,Heladeria Fruttihelados,Heladería,Alajuela,+50624313952,alta,no,,whatsapp,en_cola_2026-12-29,+50624313952,,,overture,5,con_telefono
 CR-5948,Super Paveño,Pulpería,Delicias,+50670865362,media,no,,,,+50670865362,,,overture,3,con_telefono
 CR-5949,Restaurante Azteca,Restaurante,Pavas,+50624831087,media,no,,,,+50624831087,,,overture,4,con_telefono
 CR-5950,Catering Los Antojitos,Restaurante,San José,+50661852934,media,no,,,,+50661852934,antojitos.ro@hotmail.com,http://antojitoscr.com/,overture,4,con_telefono
@@ -6870,22 +6870,22 @@ CR-6895,Burger King • Los Molinos,Restaurante,Alajuela,+50624425860,media,no,,
 CR-6896,Breeze Restaurant and Lounge,Restaurante,Alajuela,+50688218323,media,no,,,,+50688218323,,https://www.instagram.com/breeze_alajuela?igsh=eDN2emM5c2RoMXZr&utm_source=qr,overture,4,con_telefono
 CR-6897,"Flo, La Cocina de Fo",Deli,Alajuela,+50687892525,media,no,,,,+50687892525,sofi327_91@hotmail.com,https://instagram.com/flo_la_cocina_de_fo?utm_medium=copy_link,overture,3,con_telefono
 CR-6898,Barbería Hnos Lara,Bar,Alajuela,+50688399828,media,no,,,,+50688399828,,,overture,3,con_telefono
-CR-6899,Hotel La Guaria Inn & Suites,Hotel,Alajuela,+50683826112,alta,no,,,,+50683826112,laguariahotel22@yahoo.com,http://www.laguariainn.com/,overture,5,con_telefono
-CR-6900,Green Volcano Inn,Hotel,Alajuela,+50663155551,alta,no,,,,+50663155551,info@greenvolcano.com,,overture,5,con_telefono
+CR-6899,Hotel La Guaria Inn & Suites,Hotel,Alajuela,+50683826112,alta,no,,whatsapp,en_cola_2026-12-29,+50683826112,laguariahotel22@yahoo.com,http://www.laguariainn.com/,overture,5,con_telefono
+CR-6900,Green Volcano Inn,Hotel,Alajuela,+50663155551,alta,no,,whatsapp,en_cola_2026-12-29,+50663155551,info@greenvolcano.com,,overture,5,con_telefono
 CR-6901,Café Crema y Nata,Cafetería,Alajuela,+50664681961,media,no,,,,+50664681961,cremadelacremacafe@gmail.com,,overture,4,con_telefono
 CR-6902,La Esquina De La Sopa,Restaurante,Alajuela,+50660518080,media,no,,,,+50660518080,,,overture,4,con_telefono
 CR-6903,Mi Ceviche,Restaurante,Alajuela,+50660717070,media,no,,,,+50660717070,anduna@hotmail.com,,overture,4,con_telefono
 CR-6904,Pastelillos y Hamburguesas Adonay,Restaurante,Alajuela,+50660098954,media,no,,,,+50660098954,,,overture,4,con_telefono
-CR-6905,Heladeria,Heladería,Alajuela,+50687569898,alta,no,,,,+50687569898,karenlaly1234@gmail.com,,overture,5,con_telefono
+CR-6905,Heladeria,Heladería,Alajuela,+50687569898,alta,no,,whatsapp,en_cola_2026-12-29,+50687569898,karenlaly1234@gmail.com,,overture,5,con_telefono
 CR-6906,Esencia BarberShop,Bar,Alajuela,+50621013663,media,no,,,,+50621013663,andrewcas7@gmail.com,,overture,3,con_telefono
 CR-6907,El Sabor del Tres Leches,Panadería,Alajuela,+50664738872,media,no,,,,+50664738872,,,overture,4,con_telefono
 CR-6908,Deco Pastel,Pulpería,Alajuela,+50684481222,media,no,,,,+50684481222,decopastelventas@gmail.com,https://wa.me/50684441222,overture,3,con_telefono
 CR-6909,Escuela Republica de Guatemala,Bar,Alajuela,+50624402005,media,no,,,,+50624402005,esc.republicadeguatemala@mep.go.cr,http://escguatemala.info/,overture,3,con_telefono
 CR-6910,Distribuidora Arroqui,Carnicería,Alajuela,+50624432468,baja,no,,,,+50624432468,,,overture,2,con_telefono
-CR-6911,Hostal Casa Azul - Traditional Double Room,Hotel,Alajuela,+50671129423,alta,no,,,,+50671129423,mongesoto@gmail.com,,overture,5,con_telefono
+CR-6911,Hostal Casa Azul - Traditional Double Room,Hotel,Alajuela,+50671129423,alta,no,,whatsapp,en_cola_2026-12-29,+50671129423,mongesoto@gmail.com,,overture,5,con_telefono
 CR-6912,Restaurante Chino Alegre,Restaurante,Alajuela,+50624411589,media,no,,,,+50624411589,,,overture,4,con_telefono
 CR-6913,Los Rorros,Restaurante,Alajuela,+50663942488,media,no,,,,+50663942488,losrorroscomidamexa@gmail.com,,overture,4,con_telefono
-CR-6914,Grupo Mutual Caja Central,Congelados,Alajuela,+50624371000,alta,no,,,,+50624371000,,https://www.grupomutual.fi.cr/,overture,5,con_telefono
+CR-6914,Grupo Mutual Caja Central,Congelados,Alajuela,+50624371000,alta,no,,whatsapp,en_cola_2026-12-29,+50624371000,,https://www.grupomutual.fi.cr/,overture,5,con_telefono
 CR-6915,Vito's Restaurant by Chema,Restaurante,Alajuela,+50624439180,media,no,,,,+50624439180,,,overture,4,con_telefono
 CR-6916,Caribbean's Food Garage,Restaurante,San Isidro,+50624402828,media,no,,,,+50624402828,caribbeanspedidos@gmail.com,https://tinyurl.com/yl6edoul,overture,4,con_telefono
 CR-6917,Patty House,Restaurante,San Isidro,+50662361566,media,no,,,,+50662361566,dayanajs04@gmail.com,,overture,4,con_telefono
@@ -6900,7 +6900,7 @@ CR-6925,Miski Perú,Restaurante,Alajuela,+50689309258,media,no,,,,+50689309258,,
 CR-6926,Delicias,Cafetería,Alajuela,+50624314722,media,no,,,,+50624314722,,,overture,4,con_telefono
 CR-6927,El Cafecito y Más,Restaurante,Alajuela,+50686943188,media,no,,,,+50686943188,cafecitoymas78@gmail.com,,overture,4,con_telefono
 CR-6928,Pizzería del Huerto,Restaurante,Alajuela,+50688339368,media,no,,,,+50688339368,,,overture,4,con_telefono
-CR-6929,Fantasia De Alajuela,Heladería,Alajuela,+50688982945,alta,no,,,,+50688982945,fantasiaheladosalajuela@gmail.com,,overture,5,con_telefono
+CR-6929,Fantasia De Alajuela,Heladería,Alajuela,+50688982945,alta,no,,whatsapp,en_cola_2026-12-29,+50688982945,fantasiaheladosalajuela@gmail.com,,overture,5,con_telefono
 CR-6930,Taco Bell,Restaurante,Alajuela,+50689473105,media,no,,,,+50689473105,,http://www.tacobell.co.cr/,overture,4,con_telefono
 CR-6931,La Tortillería Alajuela,Pulpería,Alajuela,+50661997780,media,no,,,,+50661997780,tortilleriaycafe@gmail.com,https://latorticr.com/menu/,overture,3,con_telefono
 CR-6932,Estrella de Oro,Restaurante,Alajuela,+50624301118,media,no,,,,+50624301118,,,overture,4,con_telefono
@@ -6952,7 +6952,7 @@ CR-6977,Panadas,Restaurante,Alajuela,+50671521910,media,no,,,,+50671521910,panad
 CR-6978,Cabinas La Sirenita,Hospedaje,Alajuela,+50671257007,media,no,,,,+50671257007,hotellasirenita2.0@gmail.com,https://www.instagram.com/cabinaslasirenita/,overture,3,con_telefono
 CR-6979,Pastas Roma,Restaurante,Alajuela,+50624363500,media,no,,,,+50624363500,info@pastasroma.com,http://www.pastasroma.com/,overture,4,con_telefono
 CR-6980,Pollos El Rincon De Staren,Restaurante,San Jose,+50672403925,media,no,,,,+50672403925,stevencespedesx@gmail.com,,overture,4,con_telefono
-CR-6981,Frutastico,Batidos,Alajuela,+50660664746,alta,no,,,,+50660664746,frutasticobatidosyhelados@gmail.com,,overture,5,con_telefono
+CR-6981,Frutastico,Batidos,Alajuela,+50660664746,alta,no,,whatsapp,en_cola_2026-12-29,+50660664746,frutasticobatidosyhelados@gmail.com,,overture,5,con_telefono
 CR-6982,Pollos TIO WILL,Restaurante,Alajuela,+50670669715,media,no,,,,+50670669715,pollostiowil@hotmail.com,https://www.tiktok.com/@pollos.tio.wil,overture,4,con_telefono
 CR-6983,Antonino’s Pizza & Pasta,Restaurante,Alajuela,+50622033324,media,no,,,,+50622033324,,https://antoninoscr.com/,overture,4,con_telefono
 CR-6984,Hamburguesía Costa Rica,Restaurante,Alajuela,+50640816817,media,no,,,,+50640816817,,http://www.hamburguesia.com/,overture,4,con_telefono
@@ -6992,7 +6992,7 @@ CR-7017,Queques Georgina,Panadería,Sabanilla,+50683314173,media,no,,,,+50683314
 CR-7018,History Burger,Restaurante,Alajuela,+50664423074,media,no,,,,+50664423074,historyburgercr@gmail.com,https://historyburgercr.ola.click/products,overture,4,con_telefono
 CR-7019,Hamburguesas Morris,Restaurante,San Isidro,+50662769545,media,no,,,,+50662769545,,,overture,4,con_telefono
 CR-7020,Bar El Manudito,Bar,Alajuela,+50624411907,media,no,,,,+50624411907,mellorca@hotmail.com,,overture,3,con_telefono
-CR-7021,Cosechas • Plaza La Agonía,Batidos,Alajuela,+50689627405,alta,no,,,,+50689627405,,,overture,5,con_telefono
+CR-7021,Cosechas • Plaza La Agonía,Batidos,Alajuela,+50689627405,alta,no,,whatsapp,en_cola_2026-12-29,+50689627405,,,overture,5,con_telefono
 CR-7022,El Chineo Restaurante,Restaurante,Alajuela,+50685854336,media,no,,,,+50685854336,elchineorestaurante@gmail.com,,overture,4,con_telefono
 CR-7023,Musmanni,Panadería,Alajuela,+50624402225,media,no,,,,+50624402225,alajuelalaagonia@musmanni.com,https://musmanni.com/,overture,4,con_telefono
 CR-7024,Oveja Negra Grill,Restaurante,Alajuela,+50683346571,media,no,,,,+50683346571,oscarkoka420@gmail.com,,overture,4,con_telefono
@@ -7015,7 +7015,7 @@ CR-7040,Pesqueria da Limonta,Restaurante,Alajuela,+50624303572,media,no,,,,+5062
 CR-7041,Caribbean Delights • Alajuela,Restaurante,Alajuela,+50687535885,media,no,,,,+50687535885,,,overture,4,con_telefono
 CR-7042,Carnes Elohin,Restaurante,Alajuela,+50661672523,media,no,,,,+50661672523,carneselohin@hotmail.com,,overture,4,con_telefono
 CR-7043,Villa Garita Inn,Hotel,Alajuela,+50660190712,alta,no,,,,+50660190712,yidatours@gmail.com,,overture,5,con_telefono
-CR-7044,Heladería Mi dulce Sarita,Heladería,Alajuela,+50664855227,alta,no,,,,+50664855227,,,overture,5,con_telefono
+CR-7044,Heladería Mi dulce Sarita,Heladería,Alajuela,+50664855227,alta,no,,whatsapp,en_cola_2026-12-29,+50664855227,,,overture,5,con_telefono
 CR-7045,Restaurante Fuente Termal,Restaurante,Alajuela,+50624416656,media,no,,,,+50624416656,termalcr@gmail.com,,overture,4,con_telefono
 CR-7046,Hamburguesas Pirata,Restaurante,Alajuela,+50624312718,media,no,,,,+50624312718,hamburguesaselpirata@gmail.com,https://linktr.ee/hamburguesaselpirata1,overture,4,con_telefono
 CR-7047,Pollos Koorky,Restaurante,Alajuela,+50664444488,media,no,,,,+50664444488,pkoorky@gmail.com,,overture,4,con_telefono
@@ -7039,7 +7039,7 @@ CR-7064,Casa Parker,Restaurante,Desamparados,+50671479766,media,no,,,,+506714797
 CR-7065,Q'Riko,Restaurante,Alajuela,+50621018725,media,no,,,,+50621018725,,,overture,4,con_telefono
 CR-7066,Hostel Alajuela Garden,Hospedaje,Alajuela,+50684348585,media,no,,,,+50684348585,coopeperfume@gmail.com,https://wa.link/uebwiv,overture,3,con_telefono
 CR-7067,Recuerdos de Elvis,Bar,Alajuela,+50624414836,media,no,,,,+50624414836,,https://twitter.com/recuerdoselvis,overture,3,con_telefono
-CR-7068,Alice and Juancito Boutique Hotel,Hotel,Alajuela,+50685190478,alta,no,,,,+50685190478,info@aliceyjuancito.com,http://aliceyjuancito.com/,overture,5,con_telefono
+CR-7068,Alice and Juancito Boutique Hotel,Hotel,Alajuela,+50685190478,alta,no,,whatsapp,en_cola_2026-12-29,+50685190478,info@aliceyjuancito.com,http://aliceyjuancito.com/,overture,5,con_telefono
 CR-7069,El Parche del Parce,Restaurante,Guacima,+50670914199,media,no,,,,+50670914199,mistersnacks@gmail.com,,overture,4,con_telefono
 CR-7070,Gurugu,Restaurante,Alajuela,+50685167979,media,no,,,,+50685167979,,http://www.gurugucr.com/,overture,4,con_telefono
 CR-7071,Mey Wah,Restaurante,Alajuela,+50624305353,media,no,,,,+50624305353,,,overture,4,con_telefono
@@ -7047,8 +7047,8 @@ CR-7072,ZONA del marisco y comidas  tipicas la cuchara de ana julia,Pulpería,Al
 CR-7073,Bar Restaurante Luna Nueva,Restaurante,Alajuela,+50640300843,media,no,,,,+50640300843,barrestaurantelunanueva2@gmail.com,,overture,4,con_telefono
 CR-7074,Fade's Barbers,Bar,Alajuela,+50664209758,media,no,,,,+50664209758,,,overture,3,con_telefono
 CR-7075,Café Aquí Mae,Cafetería,Alajuela,+50670823801,media,no,,,,+50670823801,cafeaquimae@gmail.com,,overture,4,con_telefono
-CR-7076,Casa Tago Hotel,Hotel,Alajuela,+50624435323,alta,no,,,,+50624435323,,,overture,5,con_telefono
-CR-7077,Hilda´s Bed and Breakfast,Hotel,Alajuela,+50688842403,alta,no,,,,+50688842403,,https://www.booking.com/hotel/cr/hildas-bed-and-breakfast.es.html?label=gen173nr-1FCAsoM0IYaGlsZGFzLWJlZC1hbmQtYnJlYWtmYXN0SApYBGibAogBAZgBCrgBGMgBDNgBAegBAfgBA4gCAagCBA,overture,5,con_telefono
+CR-7076,Casa Tago Hotel,Hotel,Alajuela,+50624435323,alta,no,,whatsapp,en_cola_2026-12-29,+50624435323,,,overture,5,con_telefono
+CR-7077,Hilda´s Bed and Breakfast,Hotel,Alajuela,+50688842403,alta,no,,whatsapp,en_cola_2026-12-29,+50688842403,,https://www.booking.com/hotel/cr/hildas-bed-and-breakfast.es.html?label=gen173nr-1FCAsoM0IYaGlsZGFzLWJlZC1hbmQtYnJlYWtmYXN0SApYBGibAogBAZgBCrgBGMgBDNgBAegBAfgBA4gCAagCBA,overture,5,con_telefono
 CR-7078,Popeyes Louisiana Kitchen,Restaurante,Alajuela,+50624401681,media,no,,,,+50624401681,,http://popeyes.com,overture,4,con_telefono
 CR-7079,Mini Súper Barba Roja,Pulpería,Alajuela,+50640302703,media,no,,,,+50640302703,licorerabarbaroja@gmail.com,,overture,3,con_telefono
 CR-7080,Four Points by Sheraton San Jose Airport Alajuela,Hotel,Alajuela,info@hcrsabana.com,alta,no,,,,,info@hcrsabana.com,https://www.marriott.com/SJOLP,overture,5,con_email
@@ -7088,7 +7088,7 @@ CR-7113,Yippo Cafetería y Gelateria,Cafetería,Alajuela,+50624404949,media,no,,
 CR-7114,Coquis Tropicana,Restaurante,Alajuela,+50671210472,media,no,,,,+50671210472,,,overture,4,con_telefono
 CR-7115,Hibiscus Street Food and Coffee,Restaurante,Alajuela,+50684550247,media,no,,,,+50684550247,ema.bustamante@hotmail.com,https://hibiscusstreetfoodcoffee.ola.click/,overture,4,con_telefono
 CR-7116,Soda Meche,Restaurante,Alajuela,+50685836942,media,no,,,,+50685836942,,,overture,4,con_telefono
-CR-7117,Bamboo Aparthotel,Hotel,Alajuela,+50624404835,alta,no,,,,+50624404835,reservas@bambooaparthotel.com,http://www.bambooaparthotel.com/,overture,5,con_telefono
+CR-7117,Bamboo Aparthotel,Hotel,Alajuela,+50624404835,alta,no,,whatsapp,en_cola_2026-12-29,+50624404835,reservas@bambooaparthotel.com,http://www.bambooaparthotel.com/,overture,5,con_telefono
 CR-7118,Gino's smoke house,Bar,Alajuela,+50624411781,media,no,,,,+50624411781,,,overture,3,con_telefono
 CR-7119,Liga Bar,Bar,Alajuela,+50624415321,media,no,,,,+50624415321,barlaligabar@gmail.com,,overture,3,con_telefono
 CR-7120,Max Pollos Alajuela,Restaurante,Alajuela,+50624300798,media,no,,,,+50624300798,,,overture,4,con_telefono
@@ -7136,7 +7136,7 @@ CR-7161,Soda Mary,Restaurante,San José,+50683178687,media,no,,,,+50683178687,,,
 CR-7162,Hotel Berlor,Hotel,Rio Segundo,+50624314414,alta,no,,,,+50624314414,hotel@berlor.com,https://www.berlor.com/,overture,5,con_telefono
 CR-7163,Lulli's Pizza,Restaurante,Alajuela,+50672510779,media,no,,,,+50672510779,wenescott@gmail.com,,overture,4,con_telefono
 CR-7164,ene.cafe,Cafetería,Alajuela,enecafeteria1@gmail.com,media,no,,,,,enecafeteria1@gmail.com,,overture,4,con_email
-CR-7165,Casa MaKi Bed and Breakfast,Hotel,Alajuela,+50624423649,alta,no,,,,+50624423649,,,overture,5,con_telefono
+CR-7165,Casa MaKi Bed and Breakfast,Hotel,Alajuela,+50624423649,alta,no,,whatsapp,en_cola_2026-12-29,+50624423649,,,overture,5,con_telefono
 CR-7166,Soda Juan,Restaurante,Alajuela,+50662154242,media,no,,,,+50662154242,,,overture,4,con_telefono
 CR-7167,Panadería MJK,Panadería,Alajuela,+50660432990,media,no,,,,+50660432990,,,overture,4,con_telefono
 CR-7168,Abastecedor El garaje M&R,Pulpería,Tambor,+50661311573,media,no,,,,+50661311573,elgarajedemati25@gmail.com,,overture,3,con_telefono

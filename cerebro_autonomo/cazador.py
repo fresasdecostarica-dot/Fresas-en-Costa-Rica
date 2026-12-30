@@ -596,9 +596,11 @@ def resumen():
 
 def mensaje_whatsapp(ficha):
     zona = (ficha.get("zona") or "").strip()
-    flete = FLETES.get(norm(zona).replace(" ", ""), None)
-    if flete is None:
-        entrega = "el flete de tu zona lo confirmo al coordinar"
+    flete = FLETES.get(norm(zona).replace(" ", ""), None) if zona else None
+    if not zona:
+        entrega = "para calcularte el flete necesito saber tu cantón"
+    elif flete is None:
+        entrega = f"el flete a {zona} lo confirmo al coordinar"
     elif flete == 0:
         entrega = "en tu zona la entrega va sin costo"
     else:
